@@ -1,4 +1,4 @@
-# payload-vercel-template
+# Easy Deep Learning
 
 Production-ready starter for a solo SaaS: **Next.js 16 + Payload 3 + PostgreSQL (Neon) on Vercel**, with TypeScript, CSS Modules, Zod, Vitest and Playwright — and an AI workflow that works the same in **Cursor** and **Claude Code**.
 

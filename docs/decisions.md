@@ -2,6 +2,32 @@
 
 Short log of choices that shape the codebase. Newest first. One entry = what we chose, why, and what would make us revisit it.
 
+## 2026-12-09 — Easy Deep Learning starts from payload-vercel-template@81e40d1
+
+**Context.** The product follows the AI factory process (`alexbaumgertner/ai-factory`: playbook + decisions), whose
+base for Next.js + Payload + Neon products is this template. The repo was created empty, not with "Use this template".
+
+**Decision.** The first commit is a verbatim copy of the template at `81e40d1`; template improvements after that are
+cherry-picked by SHA (`docs/template-changes.md`). Product docs: `docs/product.md`. First epic (MVP from the brief):
+stories 004–008. Stories 001–003 stay as the record of what the template already does (waitlist = digest signup,
+changelog, passwordless admin login).
+
+**Consequences.** All template rules apply as is (stories → approval → tests → code, migrations, guards, CI).
+Revisit if: the product outgrows a single app (polling worker as a separate app, as in HHT).
+
+## 2026-12-09 — PROPOSED: one `entries` collection with a `rubric` field; URLs `/{rubric}/{slug}`
+
+**Context.** Five rubrics (Research, Myths, Tools, Courses, News; Explainers later) share most fields: TL;DR,
+"for beginners", body, evidence level, sources, tags.
+
+**Decision (proposed).** One collection, rubric-specific fields shown by `admin.condition`; drafts via Payload
+versions; text fields localized, slug/rubric/level/sources shared across locales. Public URL `/{rubric}/{slug}`.
+Overall evidence level on the entry; per-claim levels written in the body as bold `[A]`–`[D]` until a Lexical inline
+block exists.
+
+**Consequences.** One query for the reading list and feeds; a rubric with very different fields later means a
+group of optional fields, not a new collection. Revisit if: a rubric needs its own workflow or access rules.
+
 ## 2026-10-21 — Template docs: a start-a-product guide, a cherry-pick log, and empty ledgers
 
 **Context.** The first product made from this template wrote its own bootstrap notes; later fixes in sibling repos

@@ -1,8 +1,8 @@
 {
   "Metadata": {
-    "siteName": "Indie Starter",
-    "description": "A production-ready Next.js 16 + Payload 3 starter on Postgres, wired for AI-assisted development with Cursor and Claude Code.",
-    "tagline": "Ship your SaaS this weekend, not next quarter."
+    "siteName": "Easy Deep Learning",
+    "description": "The science of how people learn, translated for beginners. Deep vs surface learning — not neural networks.",
+    "tagline": "The human kind of deep learning."
   },
   "Header": {
     "home": "Indie Starter home",

@@ -23,7 +23,7 @@ describe('rename-product', () => {
       expect(JSON.parse(out[file] ?? '').Metadata.siteName).toBe("Acme's $& Notes")
     }
     expect(out['README.md']?.split('\n')[0]).toBe("# Acme's $& Notes")
-    expect(out['AGENTS.md']).toMatch(/^# AGENTS\.md\n\nAcme's \$& Notes: landing page/)
+    expect(out['AGENTS.md']).toMatch(/^# AGENTS\.md\n\nAcme's \$& Notes: /)
   })
 
   it('touches nothing else in those files', () => {
@@ -40,7 +40,7 @@ describe('rename-product', () => {
   it('can run again on its own output', () => {
     const again = rename('acme', 'Acme', (path) => out[path] ?? fromDisk(path))
     expect(again['src/config/site.ts']).toContain("name: 'Acme',")
-    expect(again['AGENTS.md']).toMatch(/^# AGENTS\.md\n\nAcme: landing page/)
+    expect(again['AGENTS.md']).toMatch(/^# AGENTS\.md\n\nAcme: /)
   })
 
   it.each([
