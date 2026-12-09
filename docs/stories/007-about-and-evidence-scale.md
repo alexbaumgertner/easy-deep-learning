@@ -1,7 +1,7 @@
 ---
 id: 007
 title: A reader learns what "deep learning" means here and how we grade evidence
-status: approved
+status: done
 ---
 
 # 007 — About page and 404
@@ -28,8 +28,8 @@ UI only. Can run in parallel with 005/006 after 004.
 
 ## Verification
 
-| #   | Test (file › name)                                                      | Layer |
-| --- | ----------------------------------------------------------------------- | ----- |
-| 1   | `tests/e2e/about.e2e.spec.ts` › explains term and scale in both locales | e2e   |
-| 2   | `tests/e2e/i18n.e2e.spec.ts` › localized 404 with the ML joke           | e2e   |
-| 3   | `tests/e2e/seo.e2e.spec.ts`, `tests/e2e/a11y.e2e.spec.ts`               | e2e   |
+| #   | Test (file › name)                                                                                               | Layer |
+| --- | ---------------------------------------------------------------------------------------------------------------- | ----- |
+| 1   | `tests/e2e/about.e2e.spec.ts` › explains term and scale in English / in Russian; is reachable from the header    | e2e   |
+| 2   | `tests/e2e/i18n.e2e.spec.ts` › renders a Russian 404…; renders the English 404 with the wrong-deep-learning note | e2e   |
+| 3   | `/about` in `src/app/sitemap.ts` and `tests/helpers/public-pages.ts` (seo, a11y, devtools specs)                 | e2e   |

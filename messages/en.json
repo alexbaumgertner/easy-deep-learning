@@ -9,7 +9,8 @@
     "nav": "Main",
     "features": "Features",
     "changelog": "Changelog",
-    "admin": "Admin"
+    "admin": "Admin",
+    "about": "About"
   },
   "LocaleSwitcher": {
     "label": "Language",
@@ -79,12 +80,13 @@
   },
   "Status": {
     "notFoundTitle": "Page not found",
-    "notFoundBody": "The page you're looking for doesn't exist or has moved.",
+    "notFoundBody": "Looking for neural networks? Wrong deep learning — but stay, this one trains you.",
     "backHome": "Back to home",
     "errorTitle": "Something broke on our side",
     "errorBody": "The page failed to load. It's been logged — try again in a moment.",
     "retry": "Try again",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "aboutLink": "What is this site?"
   },
   "Rubrics": {
     "research": "Research",
@@ -175,5 +177,31 @@
       "platform": "Platform news",
       "university": "University news"
     }
+  },
+  "About": {
+    "title": "About Easy Deep Learning",
+    "description": "What \"deep learning\" means here, how we grade evidence from A to D, and the rules every entry follows.",
+    "lead": "An open review of research on how people learn, translated for beginners. Every claim comes with its source and how sure we can be.",
+    "termTitle": "Which deep learning?",
+    "termBody": "Here, deep learning is a term from education research: learning for understanding, as opposed to surface learning, which means memorising to get through. The distinction comes from <source>Marton & Säljö (1976)</source>. It has nothing to do with neural networks or machine learning.",
+    "scaleTitle": "How sure are we: the A–D scale",
+    "scaleBody": "Every entry and every claim carries one of four levels, after the padlocks of the EEF Teaching and Learning Toolkit.",
+    "scaleSources": {
+      "A": "Typical sources: Cochrane or Campbell reviews, meta-analyses, the EEF Toolkit.",
+      "B": "Typical sources: peer-reviewed randomised trials, EEF evaluations.",
+      "C": "Typical sources: single papers, preprints.",
+      "D": "Typical sources: blogs and practitioners' books."
+    },
+    "transferTitle": "Who was studied",
+    "transferBody": "Most learning research is done with university students in Western countries. Each entry says who the evidence comes from, because a result from 20-year-old psychology students may not hold for a 40-year-old learning to code on their own.",
+    "rulesTitle": "Our rules",
+    "rules": {
+      "sources": "Every claim has a source you can open, and a level.",
+      "editor": "An editor sets the final level. AI may suggest one, never decide.",
+      "limits": "Each review says what the research does not prove.",
+      "noMl": "No machine learning content, ever."
+    },
+    "practiceTitle": "Where to practise",
+    "practiceBody": "This site explains. For practice built on these ideas, for people moving into software development, see <link>GrowToMiddle</link>."
   }
 }

@@ -24,6 +24,11 @@ export function SiteHeader() {
               </Link>
             </li>
             <li>
+              <Link href="/about" className={styles.link}>
+                {t('about')}
+              </Link>
+            </li>
+            <li>
               <Link href="/changelog" className={styles.link}>
                 {t('changelog')}
               </Link>

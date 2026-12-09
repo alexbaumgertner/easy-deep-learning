@@ -119,6 +119,25 @@ test.describe('Russian', () => {
 
     expect(response?.status()).toBe(404)
     await expect(page.getByRole('heading', { name: 'Страница не найдена' })).toBeVisible()
+    await expect(page.getByText(/Искали нейросети\? Это другое deep learning/)).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Что это за сайт?' })).toHaveAttribute(
+      'href',
+      '/ru/about',
+    )
+  })
+
+  test('renders the English 404 with the wrong-deep-learning note', async ({ page }) => {
+    const response = await page.goto('/no-such-page')
+    expect(response?.status()).toBe(404)
+    await expect(
+      page.getByText(
+        'Looking for neural networks? Wrong deep learning — but stay, this one trains you.',
+      ),
+    ).toBeVisible()
+    await expect(page.getByRole('link', { name: 'What is this site?' })).toHaveAttribute(
+      'href',
+      '/about',
+    )
   })
 })
 
