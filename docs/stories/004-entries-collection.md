@@ -1,7 +1,7 @@
 ---
 id: 004
 title: The editor writes an entry with sources and an evidence level
-status: approved
+status: done
 ---
 
 # 004 — Entries collection
@@ -40,12 +40,13 @@ Data model change (migration). Blocks 005–007. Model: `docs/product.md` → Co
 
 ## Verification
 
-| #   | Test (file › name)                                                                  | Layer |
-| --- | ----------------------------------------------------------------------------------- | ----- |
-| 1,3 | `tests/int/entries.int.spec.ts` › saves a localized draft and publishes it          | int   |
-| 2   | `tests/unit/entries-fields.unit.spec.ts` › shows rubric fields only for that rubric | unit  |
-| 4,5 | `tests/int/entries.int.spec.ts` › anonymous sees published only, cannot write       | int   |
-| 6   | `tests/int/entries.int.spec.ts` › rejects invalid and duplicate slugs               | int   |
-| 7   | `tests/int/entries.int.spec.ts` › refuses to publish without sources or level       | int   |
-| 8   | `tests/int/entries.int.spec.ts` › reading list in editor's order                    | int   |
-| 9   | `tests/unit/entries-hooks.unit.spec.ts` › revalidates per-locale paths              | unit  |
+| #   | Test (file › name)                                                                                                      | Layer |
+| --- | ----------------------------------------------------------------------------------------------------------------------- | ----- |
+| 1,3 | `tests/int/entries.int.spec.ts` › saves a localized draft and publishes it                                              | int   |
+| 2   | `tests/unit/entries-collection.unit.spec.ts` › shows the <rubric> fields only for that rubric                           | unit  |
+| 4   | `tests/int/entries.int.spec.ts` › shows anonymous readers published entries only, never drafts or versions              | int   |
+| 5   | `tests/int/entries.int.spec.ts` › refuses anonymous create, update and delete                                           | int   |
+| 6   | `tests/int/entries.int.spec.ts` › rejects invalid and duplicate slugs                                                   | int   |
+| 7   | `tests/int/entries.int.spec.ts` › refuses to publish without sources or level, but keeps an incomplete draft            | int   |
+| 8   | `tests/int/entries.int.spec.ts` › returns the reading list in the editor's order, published only; falls back to English | int   |
+| 9   | `tests/unit/entries-collection.unit.spec.ts` › revalidation (4 tests)                                                   | unit  |

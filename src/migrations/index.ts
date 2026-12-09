@@ -2,6 +2,7 @@ import * as migration_20260930_181743_initial from './20260930_181743_initial';
 import * as migration_20260930_185348_email_otp_auth from './20260930_185348_email_otp_auth';
 import * as migration_20261001_144024_localize_changelog from './20261001_144024_localize_changelog';
 import * as migration_20261020_095132_media_blob_fields from './20261020_095132_media_blob_fields';
+import * as migration_20261209_234654_add_entries from './20261209_234654_add_entries';
 
 export const migrations = [
   {
@@ -22,6 +23,11 @@ export const migrations = [
   {
     up: migration_20261020_095132_media_blob_fields.up,
     down: migration_20261020_095132_media_blob_fields.down,
-    name: '20261020_095132_media_blob_fields'
+    name: '20261020_095132_media_blob_fields',
+  },
+  {
+    up: migration_20261209_234654_add_entries.up,
+    down: migration_20261209_234654_add_entries.down,
+    name: '20261209_234654_add_entries'
   },
 ];
