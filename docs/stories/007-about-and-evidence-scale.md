@@ -1,7 +1,7 @@
 ---
 id: 007
 title: A reader learns what "deep learning" means here and how we grade evidence
-status: draft
+status: approved
 ---
 
 # 007 — About page and 404

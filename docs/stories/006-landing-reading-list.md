@@ -1,7 +1,7 @@
 ---
 id: 006
 title: A visitor understands the site in one screen and subscribes to the digest
-status: draft
+status: approved
 ---
 
 # 006 — Landing: what this is, reading list, digest signup

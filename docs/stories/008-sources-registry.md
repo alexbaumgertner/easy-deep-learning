@@ -1,7 +1,7 @@
 ---
 id: 008
 title: The editor keeps the list of monitored sources in the admin
-status: draft
+status: approved
 ---
 
 # 008 — Sources registry

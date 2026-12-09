@@ -1,7 +1,7 @@
 ---
 id: 005
 title: A reader opens an entry and sees how sure we are
-status: draft
+status: approved
 ---
 
 # 005 — Entry page

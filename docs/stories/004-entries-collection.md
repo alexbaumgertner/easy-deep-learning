@@ -1,7 +1,7 @@
 ---
 id: 004
 title: The editor writes an entry with sources and an evidence level
-status: draft
+status: approved
 ---
 
 # 004 — Entries collection
