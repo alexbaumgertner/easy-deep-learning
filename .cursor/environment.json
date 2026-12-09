@@ -1,0 +1,10 @@
+{
+  "install": "bash scripts/cloud-setup.sh",
+  "start": "bash scripts/cloud-pg-start.sh",
+  "terminals": [
+    {
+      "name": "dev",
+      "command": "pnpm dev"
+    }
+  ]
+}
