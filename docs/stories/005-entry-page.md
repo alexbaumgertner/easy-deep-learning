@@ -1,7 +1,7 @@
 ---
 id: 005
 title: A reader opens an entry and sees how sure we are
-status: approved
+status: done
 ---
 
 # 005 — Entry page
@@ -33,10 +33,15 @@ Depends on 004. UI only (no schema change).
 
 ## Verification
 
-| #   | Test (file › name)                                                          | Layer |
-| --- | --------------------------------------------------------------------------- | ----- |
-| 1,2 | `tests/e2e/entry.e2e.spec.ts` › shows an entry with sources and levels      | e2e   |
-| 3   | `tests/e2e/entry.e2e.spec.ts` › falls back to English under /ru with a note | e2e   |
-| 4   | `tests/e2e/entry.e2e.spec.ts` › 404 for drafts and wrong rubric             | e2e   |
-| 5   | `tests/unit/seo.unit.spec.ts` › lists entries with alternates               | unit  |
-| 6   | `tests/e2e/a11y.e2e.spec.ts` (public pages list) + manual at 360px          | e2e   |
+| #   | Test (file › name)                                                                                                  | Layer     |
+| --- | ------------------------------------------------------------------------------------------------------------------- | --------- |
+| 1,2 | `tests/e2e/entry.e2e.spec.ts` › shows an entry with sources and levels                                              | e2e       |
+| 1   | `tests/e2e/entry.e2e.spec.ts` › shows the Russian translation when there is one                                     | e2e       |
+| 3   | `tests/e2e/entry.e2e.spec.ts` › falls back to English under /ru with a note                                         | e2e       |
+| 4   | `tests/e2e/entry.e2e.spec.ts` › 404 for drafts, unknown slugs and the wrong rubric                                  | e2e       |
+| 5   | `tests/unit/seo.unit.spec.ts` › lists entries with alternates; `tests/e2e/seo.e2e.spec.ts` (sitemap = public pages) | unit, e2e |
+| 6   | `tests/e2e/entry.e2e.spec.ts` › nothing overflows at 360px; `a11y.e2e.spec.ts` (demo entries in public pages)       | e2e       |
+
+Demo entries (translated research, English-only myth, draft) live in `scripts/seed-demo.ts` and are seeded by
+`pnpm seed` and the e2e global setup. The route is `[locale]/(entry)/[rubric]/[slug]`: outside `(site)` because its
+`loading.tsx` would turn `notFound()` into HTTP 200.
