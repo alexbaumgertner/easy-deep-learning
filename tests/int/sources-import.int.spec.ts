@@ -24,7 +24,10 @@ describe('sources registry', () => {
     payload = await getPayload({ config })
   })
   beforeEach(clear)
-  afterAll(clear)
+  afterAll(async () => {
+    await clear()
+    await payload.destroy()
+  })
 
   it('imports and re-imports idempotently, keeping admin-only fields', async () => {
     expect(await importSources(payload, rows())).toEqual({ created: 2, updated: 0 })
