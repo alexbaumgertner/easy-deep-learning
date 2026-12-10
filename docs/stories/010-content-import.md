@@ -1,7 +1,7 @@
 ---
 id: 010
 title: The editor writes entries as Markdown files and imports them
-status: approved
+status: done
 ---
 
 # 010 — Content import from Markdown
@@ -28,3 +28,17 @@ Decided 2026-12-10: content goes in through a script, not by hand only.
 ## Out of scope
 
 - Syncing edits made in `/admin` back to files. Images inside Markdown.
+
+## Verification
+
+| #   | Test (file › name)                                                                                                                     | Layer     |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| 1   | `tests/int/content-import.int.spec.ts` › creates a draft with rich text…; publishes…, adds the translation…                            | int       |
+| 1   | `tests/unit/content-file.unit.spec.ts` › takes locale, rubric and slug from the path                                                   | unit      |
+| 2   | `tests/int/content-import.int.spec.ts` › …updates without duplicates; keeps the live version when a later file is a draft              | int       |
+| 2   | `tests/int/content-import.int.spec.ts` › does not let a translation publish an English draft (broken on purpose: fails, then restored) | int       |
+| 3   | `tests/unit/content-file.unit.spec.ts` › reports … (9 cases); `content-import.int` › reports a file Payload rejects                    | unit, int |
+| 4   | `scripts/import-content.ts` uses `canSeed` (same gate as `pnpm seed`)                                                                  | —         |
+
+First real entry: `content/en/research/deep-vs-surface.md` (article #1, imported as a draft).
+Front matter is YAML, parsed with `yaml` 2.9.1 (new direct dependency, approved scope: "build as much as possible").
