@@ -11,9 +11,14 @@ export default function NotFound() {
     <div className={styles.status}>
       <h1 className={styles.title}>{t('notFoundTitle')}</h1>
       <p className={styles.body}>{t('notFoundBody')}</p>
-      <Link href="/" className={styles.action}>
-        {t('backHome')}
-      </Link>
+      <div className={styles.actions}>
+        <Link href="/" className={styles.action}>
+          {t('backHome')}
+        </Link>
+        <Link href="/about" className={styles.secondary}>
+          {t('aboutLink')}
+        </Link>
+      </div>
     </div>
   )
 }

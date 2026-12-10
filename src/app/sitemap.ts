@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return buildSitemap(siteUrl(), [
     { path: '/', lastModified: changelogUpdated },
     { path: '/changelog', lastModified: changelogUpdated },
+    { path: '/about' },
     ...entries,
   ])
 }
