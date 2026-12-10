@@ -259,10 +259,10 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP TABLE "_entries_v" CASCADE;
   DROP TABLE "_entries_v_locales" CASCADE;
   DROP TABLE "_entries_v_texts" CASCADE;
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_entries_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT IF EXISTS "payload_locked_documents_rels_entries_fk";
   
-  DROP INDEX "changelog_locales_parent_id_idx";
-  DROP INDEX "payload_locked_documents_rels_entries_id_idx";
+  DROP INDEX IF EXISTS "changelog_locales_parent_id_idx";
+  DROP INDEX IF EXISTS "payload_locked_documents_rels_entries_id_idx";
   ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "entries_id";
   DROP TYPE "public"."enum_entries_populations";
   DROP TYPE "public"."enum_entries_course_design_checklist";

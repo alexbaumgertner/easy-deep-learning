@@ -72,6 +72,7 @@ export interface Config {
     entries: Entry;
     'waitlist-signups': WaitlistSignup;
     sources: Source;
+    candidates: Candidate;
     'auth-codes': AuthCode;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -85,6 +86,7 @@ export interface Config {
     entries: EntriesSelect<false> | EntriesSelect<true>;
     'waitlist-signups': WaitlistSignupsSelect<false> | WaitlistSignupsSelect<true>;
     sources: SourcesSelect<false> | SourcesSelect<true>;
+    candidates: CandidatesSelect<false> | CandidatesSelect<true>;
     'auth-codes': AuthCodesSelect<false> | AuthCodesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -340,6 +342,31 @@ export interface Source {
   rankQs?: number | null;
   newestItemSeen?: string | null;
   notes?: string | null;
+  lastPolledAt?: string | null;
+  /**
+   * New candidates
+   */
+  lastFound?: number | null;
+  lastError?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "candidates".
+ */
+export interface Candidate {
+  id: number;
+  title: string;
+  status: 'new' | 'triaged' | 'accepted' | 'rejected';
+  /**
+   * Normalized: https, no tracking parameters.
+   */
+  url: string;
+  doi?: string | null;
+  source?: (number | null) | Source;
+  publishedAt?: string | null;
+  summary?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -402,6 +429,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'sources';
         value: number | Source;
+      } | null)
+    | ({
+        relationTo: 'candidates';
+        value: number | Candidate;
       } | null)
     | ({
         relationTo: 'auth-codes';
@@ -597,6 +628,24 @@ export interface SourcesSelect<T extends boolean = true> {
   rankQs?: T;
   newestItemSeen?: T;
   notes?: T;
+  lastPolledAt?: T;
+  lastFound?: T;
+  lastError?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "candidates_select".
+ */
+export interface CandidatesSelect<T extends boolean = true> {
+  title?: T;
+  status?: T;
+  url?: T;
+  doi?: T;
+  source?: T;
+  publishedAt?: T;
+  summary?: T;
   updatedAt?: T;
   createdAt?: T;
 }

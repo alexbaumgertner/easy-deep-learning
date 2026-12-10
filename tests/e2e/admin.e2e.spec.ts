@@ -30,6 +30,11 @@ test.describe('Admin panel', () => {
     await expect(page.locator('input[name="active"]')).toBeVisible()
   })
 
+  test('lists the candidates inbox', async () => {
+    await page.goto('/admin/collections/candidates')
+    await expect(page.locator('h1', { hasText: 'Candidates' }).first()).toBeVisible()
+  })
+
   test('has no changelog collection and opens the entries editor', async () => {
     await page.goto('/admin/collections/changelog')
     await expect(page.getByText(/not found|nothing found/i).first()).toBeVisible()

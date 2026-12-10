@@ -3,5 +3,14 @@
   "framework": "nextjs",
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm build:vercel",
-  "crons": [{ "path": "/api/cron/backup", "schedule": "0 3 * * *" }]
+  "crons": [
+    {
+      "path": "/api/cron/backup",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/poll",
+      "schedule": "0 5 * * *"
+    }
+  ]
 }
