@@ -28,3 +28,11 @@ export const isRubric = (value: unknown): value is Rubric =>
 export function entryPaths(locales: readonly string[], rubric: string, slug: string): string[] {
   return locales.map((locale) => `/${locale}/${rubric}/${slug}`)
 }
+
+/** Items grouped by rubric, in RUBRICS order; empty rubrics are left out, item order is kept. */
+export function groupByRubric<T extends { rubric: Rubric }>(items: T[]): Array<[Rubric, T[]]> {
+  return RUBRICS.flatMap((rubric) => {
+    const group = items.filter((item) => item.rubric === rubric)
+    return group.length ? [[rubric, group] as [Rubric, T[]]] : []
+  })
+}

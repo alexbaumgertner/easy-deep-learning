@@ -15,7 +15,7 @@ test('explains term and scale in English', async ({ page }) => {
   }
   await expect(page.getByRole('heading', { name: 'Who was studied' })).toBeVisible()
   await expect(page.getByText(/An editor sets the final level/)).toBeVisible()
-  await expect(page.getByRole('link', { name: 'GrowToMiddle' })).toHaveAttribute(
+  await expect(page.getByRole('main').getByRole('link', { name: 'GrowToMiddle' })).toHaveAttribute(
     'href',
     'https://growtomiddle.dev',
   )

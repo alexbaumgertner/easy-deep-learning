@@ -36,10 +36,10 @@ describe('WaitlistForm', () => {
     joinWaitlistAction.mockReturnValue(new Promise((r) => (resolve = r)))
     await renderForm('hero')
 
-    await page.getByPlaceholder('you@company.com').fill('founder@example.com')
-    await page.getByRole('button', { name: 'Join the waitlist' }).click()
+    await page.getByPlaceholder('you@example.com').fill('founder@example.com')
+    await page.getByRole('button', { name: 'Get the weekly digest' }).click()
 
-    await expect.element(page.getByRole('button', { name: 'Joining…' })).toBeDisabled()
+    await expect.element(page.getByRole('button', { name: 'Subscribing…' })).toBeDisabled()
     resolve({ status: 'success' })
     await expect.element(page.getByRole('status')).toHaveTextContent(en.Waitlist.success)
   })
@@ -48,8 +48,8 @@ describe('WaitlistForm', () => {
     joinWaitlistAction.mockResolvedValue({ status: 'success' })
     await renderForm('footer')
 
-    await page.getByPlaceholder('you@company.com').fill('founder@example.com')
-    await page.getByRole('button', { name: 'Join the waitlist' }).click()
+    await page.getByPlaceholder('you@example.com').fill('founder@example.com')
+    await page.getByRole('button', { name: 'Get the weekly digest' }).click()
 
     await expect.element(page.getByRole('status')).toBeVisible()
     const formData = joinWaitlistAction.mock.calls[0]?.[1]
@@ -61,26 +61,21 @@ describe('WaitlistForm', () => {
     await renderForm('hero')
 
     await userEvent.tab()
-    await expect.element(page.getByPlaceholder('you@company.com')).toHaveFocus()
+    await expect.element(page.getByPlaceholder('you@example.com')).toHaveFocus()
     await userEvent.tab()
-    await expect.element(page.getByRole('button', { name: 'Join the waitlist' })).toHaveFocus()
+    await expect.element(page.getByRole('button', { name: 'Get the weekly digest' })).toHaveFocus()
   })
 
   test.each<[Locale, WaitlistError, string, string]>([
-    ['en', 'invalid_email', 'Join the waitlist', 'Enter a valid email address.'],
+    ['en', 'invalid_email', 'Get the weekly digest', 'Enter a valid email address.'],
+    ['ru', 'invalid_email', 'Получать дайджест', 'Введите корректный адрес электронной почты.'],
     [
-      'ru',
-      'invalid_email',
-      'Записаться в лист ожидания',
-      'Введите корректный адрес электронной почты.',
-    ],
-    ['en', 'server', 'Join the waitlist', 'Something went wrong on our side. Please try again.'],
-    [
-      'ru',
+      'en',
       'server',
-      'Записаться в лист ожидания',
-      'У нас что-то пошло не так. Попробуйте ещё раз.',
+      'Get the weekly digest',
+      'Something went wrong on our side. Please try again.',
     ],
+    ['ru', 'server', 'Получать дайджест', 'У нас что-то пошло не так. Попробуйте ещё раз.'],
   ])('shows the %s message for %s', async (locale, error, submit, message) => {
     joinWaitlistAction.mockResolvedValue({ status: 'error', error })
     await renderForm('hero', locale)
@@ -89,7 +84,7 @@ describe('WaitlistForm', () => {
 
     await expect.element(page.getByRole('alert')).toHaveTextContent(message)
     await expect
-      .element(page.getByPlaceholder('you@company.com'))
+      .element(page.getByPlaceholder('you@example.com'))
       .toHaveAttribute('aria-invalid', String(error === 'invalid_email'))
   })
 
@@ -97,8 +92,8 @@ describe('WaitlistForm', () => {
     joinWaitlistAction.mockResolvedValue({ status: 'success' })
     await renderForm('hero', 'ru')
 
-    await page.getByPlaceholder('you@company.com').fill('founder@example.com')
-    await page.getByRole('button', { name: 'Записаться в лист ожидания' }).click()
+    await page.getByPlaceholder('you@example.com').fill('founder@example.com')
+    await page.getByRole('button', { name: 'Получать дайджест' }).click()
 
     await expect.element(page.getByRole('status')).toHaveTextContent(ru.Waitlist.success)
   })

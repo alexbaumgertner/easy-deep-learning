@@ -5,13 +5,22 @@
 }
 
 .inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
   gap: 0.5rem;
   max-width: var(--width-content);
   margin: 0 auto;
   padding: 1.5rem var(--space-page);
+}
+
+.term {
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .muted {

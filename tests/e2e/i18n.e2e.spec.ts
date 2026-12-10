@@ -45,11 +45,11 @@ test.describe('Russian', () => {
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Запустите SaaS на этих выходных, а не в следующем квартале.',
+      'Наука о том, как люди учатся, — простым языком для новичков',
     )
-    await expect(page.getByRole('link', { name: 'Изменения' }).first()).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'О проекте' }).first()).toHaveAttribute(
       'href',
-      '/ru/changelog',
+      '/ru/about',
     )
     expect(await alternates(page)).toEqual([
       ['en', '/'],
@@ -78,8 +78,8 @@ test.describe('Russian', () => {
   test('validates the waitlist form in Russian', async ({ page }) => {
     await page.goto('/ru')
 
-    await page.getByPlaceholder('you@company.com').fill('not-an-email')
-    await page.getByRole('button', { name: 'Записаться в лист ожидания' }).click()
+    await page.getByPlaceholder('you@example.com').fill('not-an-email')
+    await page.getByRole('button', { name: 'Получать дайджест' }).click()
 
     await expect(page.getByRole('main').getByRole('alert')).toHaveText(
       'Введите корректный адрес электронной почты.',
@@ -90,12 +90,12 @@ test.describe('Russian', () => {
     await page.goto('/ru')
 
     await page
-      .getByPlaceholder('you@company.com')
+      .getByPlaceholder('you@example.com')
       .fill(`i18n-${testInfo.project.name}-${Date.now()}@example.com`)
-    await page.getByRole('button', { name: 'Записаться в лист ожидания' }).click()
+    await page.getByRole('button', { name: 'Получать дайджест' }).click()
 
     await expect(page.getByRole('main').getByRole('status')).toHaveText(
-      'Вы в списке. Напишем, когда будет что показать.',
+      'Вы подписаны. Одно письмо в неделю, когда есть что почитать.',
     )
   })
 

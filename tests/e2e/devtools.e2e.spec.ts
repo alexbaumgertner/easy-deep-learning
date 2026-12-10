@@ -51,8 +51,8 @@ test('landing stays usable on a throttled phone connection', async ({ page }, te
 
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await page.getByPlaceholder('you@company.com').fill('not-an-email')
-  await page.getByRole('button', { name: 'Join the waitlist' }).click()
+  await page.getByPlaceholder('you@example.com').fill('not-an-email')
+  await page.getByRole('button', { name: 'Get the weekly digest' }).click()
   await expect(page.getByRole('main').getByRole('alert')).toHaveText('Enter a valid email address.')
 
   const cls = await page.evaluate(
