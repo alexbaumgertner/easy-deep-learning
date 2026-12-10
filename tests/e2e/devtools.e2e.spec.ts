@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-import { publicPages } from '../helpers/public-pages'
+import { checkedPages } from '../helpers/public-pages'
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'CDP is Chromium-only')
 
@@ -16,7 +16,7 @@ function collectProblems(page: Page) {
   return problems
 }
 
-for (const path of publicPages) {
+for (const path of checkedPages) {
   test(`${path} has no console errors or server failures`, async ({ page }) => {
     const problems = collectProblems(page)
     await page.goto(path)

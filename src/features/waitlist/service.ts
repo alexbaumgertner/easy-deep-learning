@@ -16,14 +16,18 @@ async function isListed(payload: Payload, email: string): Promise<boolean> {
 
 export async function joinWaitlist(
   payload: Payload,
-  { email, source }: Pick<WaitlistInput, 'email' | 'source'>,
+  {
+    email,
+    source,
+    locale,
+  }: Pick<WaitlistInput, 'email' | 'source'> & Partial<Pick<WaitlistInput, 'locale'>>,
 ): Promise<JoinWaitlistResult> {
   if (await isListed(payload, email)) return { created: false }
 
   try {
     await payload.create({
       collection: 'waitlist-signups',
-      data: { email, source },
+      data: { email, source, locale },
     })
     return { created: true }
   } catch (error) {

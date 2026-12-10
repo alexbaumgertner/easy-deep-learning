@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page, type TestInfo } from '@playwright/test'
 
-import { publicPages } from '../helpers/public-pages'
+import { checkedPages } from '../helpers/public-pages'
 
 /**
  * Automated accessibility floor for every public page, on desktop and mobile (both projects).
@@ -32,7 +32,7 @@ async function blockingViolations(page: Page, testInfo: TestInfo) {
     }))
 }
 
-for (const path of publicPages) {
+for (const path of checkedPages) {
   test.describe(path, () => {
     test.beforeEach(async ({ page }) => {
       await page.goto(path)

@@ -169,5 +169,27 @@
     },
     "practiceTitle": "Where to practise",
     "practiceBody": "This site explains. For practice built on these ideas, for people moving into software development, see <link>GrowToMiddle</link>."
+  },
+  "Unsubscribe": {
+    "title": "Unsubscribe from the digest",
+    "lead": "Press the button and we will stop sending you the weekly digest.",
+    "noToken": "Open this page from the link at the bottom of a digest email.",
+    "submit": "Unsubscribe",
+    "pending": "Unsubscribing…",
+    "success": "Done. You will not get the digest again.",
+    "errors": {
+      "invalid_link": "This link is not valid. Use the link from your latest digest email.",
+      "server": "Something went wrong on our side. Please try again."
+    }
+  },
+  "DigestEmail": {
+    "subject": "{site}: {count, plural, one {# new item} other {# new items}} this week",
+    "intro": "What was worth reading this week about how people learn.",
+    "entriesTitle": "New reviews",
+    "level": "Evidence {level}",
+    "picksTitle": "Editor's picks",
+    "picksNote": "Fresh items the editor found worth a look. Not reviewed yet: no evidence level.",
+    "footer": "You get this because you subscribed on the site.",
+    "unsubscribe": "Unsubscribe"
   }
 }

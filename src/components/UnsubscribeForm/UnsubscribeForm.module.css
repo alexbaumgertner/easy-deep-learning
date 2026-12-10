@@ -1,0 +1,30 @@
+.form {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.button {
+  padding: 0.625rem 1.125rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-button);
+  color: var(--color-on-button);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.success {
+  color: var(--color-success-strong);
+}
+
+.error {
+  min-height: 1.5em;
+  color: var(--color-danger);
+}
