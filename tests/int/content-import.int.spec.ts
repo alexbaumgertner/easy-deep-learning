@@ -64,7 +64,10 @@ describe('content import', () => {
     toRichText = await markdownConverter(payload)
   })
   beforeEach(clear)
-  afterAll(clear)
+  afterAll(async () => {
+    await clear()
+    await payload.destroy()
+  })
 
   it('creates a draft with rich text by default, invisible to the public', async () => {
     const result = await importContent(payload, [parse(`en/research/${SLUG}.md`, en())], toRichText)
