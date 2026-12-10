@@ -85,5 +85,95 @@
     "errorBody": "The page failed to load. It's been logged — try again in a moment.",
     "retry": "Try again",
     "loading": "Loading…"
+  },
+  "Rubrics": {
+    "research": "Research",
+    "myths": "Myths",
+    "tools": "Tools",
+    "courses": "Courses",
+    "news": "News",
+    "explainers": "Explainers"
+  },
+  "Evidence": {
+    "label": "Evidence: {level}",
+    "levels": {
+      "A": "Strong: several meta-analyses or systematic reviews agree",
+      "B": "Moderate: individual controlled studies in real settings",
+      "C": "Preliminary: lab studies, small samples or correlations",
+      "D": "Opinion: expert experience or untested theory"
+    }
+  },
+  "Populations": {
+    "university_students": "university students",
+    "school_students": "school students",
+    "adults": "adults",
+    "adult_self_learners": "adults learning on their own",
+    "weird_samples": "Western (WEIRD) samples",
+    "non_weird_samples": "non-Western samples"
+  },
+  "Entry": {
+    "tldr": "TL;DR",
+    "forBeginners": "What this means for a beginner",
+    "studied": "Evidence comes from: {groups}",
+    "details": "Details",
+    "sources": "Sources",
+    "sourcesCaption": "Sources and their evidence levels",
+    "source": "Source",
+    "type": "Type",
+    "sample": "Sample",
+    "level": "Level",
+    "checkedOn": "Sources checked on {date}",
+    "practice": "Practise this on GrowToMiddle",
+    "untranslated": "This entry is not translated yet. You are reading the English original.",
+    "fields": {
+      "design": "Study design",
+      "sample": "Sample",
+      "effectSize": "Effect size",
+      "limitations": "Limitations",
+      "notProven": "What this does NOT prove",
+      "statement": "The myth",
+      "verdict": "Verdict",
+      "origin": "Where it came from",
+      "mechanism": "How it works",
+      "independentEvidence": "Independent evidence",
+      "price": "Price",
+      "platforms": "Platforms",
+      "audience": "Who it is for",
+      "designChecklist": "Built on",
+      "language": "Language",
+      "eventType": "Type",
+      "whyItMatters": "Why it matters"
+    },
+    "verdicts": {
+      "myth": "Myth",
+      "partly": "Partly true",
+      "supported": "Supported by evidence"
+    },
+    "designs": {
+      "meta_analysis": "Meta-analysis",
+      "systematic_review": "Systematic review",
+      "rct": "Randomised controlled trial",
+      "quasi_experiment": "Quasi-experiment",
+      "correlational": "Correlational study",
+      "cross_sectional": "Cross-sectional survey",
+      "qualitative": "Qualitative study",
+      "lab_experiment": "Lab experiment",
+      "theory": "Theory"
+    },
+    "checklist": {
+      "retrieval": "retrieval practice",
+      "spacing": "spacing",
+      "worked_examples": "worked examples",
+      "feedback": "feedback",
+      "cognitive_load": "manageable cognitive load",
+      "assessment_alignment": "tests match the goals"
+    },
+    "eventTypes": {
+      "publication": "Publication",
+      "report": "Report",
+      "policy": "Policy",
+      "platform": "Platform news",
+      "university": "University news"
+    }
   }
 }

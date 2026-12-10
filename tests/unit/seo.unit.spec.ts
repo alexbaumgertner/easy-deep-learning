@@ -109,3 +109,20 @@ describe('latest', () => {
     expect(latest([null, undefined])).toBeNull()
   })
 })
+
+describe('buildSitemap: entries', () => {
+  it('lists entries with alternates', () => {
+    const map = buildSitemap('https://example.com', [
+      { path: '/research/deep-vs-surface', lastModified: '2026-12-09T10:00:00.000Z' },
+    ])
+    expect(map.map((e) => e.url)).toEqual([
+      'https://example.com/research/deep-vs-surface',
+      'https://example.com/ru/research/deep-vs-surface',
+    ])
+    expect(map[1]?.alternates?.languages).toEqual({
+      en: 'https://example.com/research/deep-vs-surface',
+      ru: 'https://example.com/ru/research/deep-vs-surface',
+      'x-default': 'https://example.com/research/deep-vs-surface',
+    })
+  })
+})

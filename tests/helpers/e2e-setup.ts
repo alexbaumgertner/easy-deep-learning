@@ -1,6 +1,6 @@
 import { getPayload } from 'payload'
 
-import { seedDemoChangelog } from '../../scripts/seed-demo'
+import { seedDemoChangelog, seedDemoEntries } from '../../scripts/seed-demo'
 import config from '../../src/payload.config'
 
 /**
@@ -13,6 +13,7 @@ export default async function setup() {
   const payload = await getPayload({ config })
   try {
     await seedDemoChangelog(payload)
+    await seedDemoEntries(payload)
   } finally {
     await payload.destroy()
   }
