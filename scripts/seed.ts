@@ -5,7 +5,7 @@ import { getPayload } from 'payload'
 import { canSeed } from '../src/lib/database-target'
 import { env } from '../src/lib/env'
 import config from '../src/payload.config'
-import { seedDemoChangelog, seedDemoEntries } from './seed-demo'
+import { seedDemoEntries } from './seed-demo'
 
 async function seed() {
   if (!canSeed({ ...process.env, DATABASE_URL: env.DATABASE_URL })) {
@@ -26,7 +26,6 @@ async function seed() {
     payload.logger.info(`Created admin ${email} (sign in with an email code)`)
   }
 
-  await seedDemoChangelog(payload)
   await seedDemoEntries(payload)
 
   payload.logger.info('Seed complete')

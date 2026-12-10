@@ -8,7 +8,6 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { AuthCodes } from './collections/AuthCodes'
-import { ChangelogEntries } from './collections/ChangelogEntries'
 import { Entries } from './collections/Entries'
 import { Sources } from './collections/Sources'
 import { Media } from './collections/Media'
@@ -45,7 +44,7 @@ export default buildConfig({
       logout: { Button: '/components/admin/LogoutButton/LogoutButton#LogoutButton' },
     },
   },
-  collections: [Users, Media, Entries, ChangelogEntries, WaitlistSignups, Sources, AuthCodes],
+  collections: [Users, Media, Entries, WaitlistSignups, Sources, AuthCodes],
   // Content locales (the admin UI itself stays English). Missing translations fall back to English.
   localization: {
     locales: locales.map((code) => ({ code, label: localeLabels[code] })),

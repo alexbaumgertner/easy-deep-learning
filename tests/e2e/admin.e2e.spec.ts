@@ -30,8 +30,10 @@ test.describe('Admin panel', () => {
     await expect(page.locator('input[name="active"]')).toBeVisible()
   })
 
-  test('opens the changelog editor', async () => {
-    await page.goto('/admin/collections/changelog/create')
+  test('has no changelog collection and opens the entries editor', async () => {
+    await page.goto('/admin/collections/changelog')
+    await expect(page.getByText(/not found|nothing found/i).first()).toBeVisible()
+    await page.goto('/admin/collections/entries/create')
     await expect(page.locator('input[name="title"]')).toBeVisible()
   })
 })

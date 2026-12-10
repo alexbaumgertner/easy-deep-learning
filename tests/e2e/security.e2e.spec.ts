@@ -22,7 +22,7 @@ async function recordCspViolations(page: Page) {
 }
 
 test('every response carries the security headers', async ({ request }) => {
-  for (const path of ['/', '/changelog', '/admin/login', '/api/changelog']) {
+  for (const path of ['/', '/research/demo-deep-vs-surface', '/admin/login', '/api/entries']) {
     const headers = (await request.get(path)).headers()
     expect(headers['content-security-policy-report-only'], path).toContain("default-src 'self'")
     expect(headers['content-security-policy'], path).toBe("frame-ancestors 'self'")
@@ -35,7 +35,7 @@ test('every response carries the security headers', async ({ request }) => {
   }
 })
 
-for (const path of ['/', '/changelog', '/admin/login']) {
+for (const path of ['/', '/research/demo-deep-vs-surface', '/admin/login']) {
   test(`${path} has no CSP violations`, async ({ page }) => {
     const violations = await recordCspViolations(page)
     await page.goto(path)
@@ -67,9 +67,9 @@ test('the public site never compiles code from strings', async ({ page }) => {
   await expect(page.getByRole('main').getByRole('alert')).toBeVisible()
   expect(await calls(), '/').toEqual([])
 
-  await page.goto('/changelog')
+  await page.goto('/research/demo-deep-vs-surface')
   await page.waitForLoadState('networkidle')
-  expect(await calls(), '/changelog').toEqual([])
+  expect(await calls(), '/research/demo-deep-vs-surface').toEqual([])
 })
 
 test('the signed-in admin and rich-text editor have no CSP violations', async ({
@@ -80,7 +80,7 @@ test('the signed-in admin and rich-text editor have no CSP violations', async ({
   try {
     const violations = await recordCspViolations(page)
     await login({ page, email })
-    await page.goto('/admin/collections/changelog/create')
+    await page.goto('/admin/collections/entries/create')
     await expect(page.locator('[data-lexical-editor="true"]').first()).toBeVisible()
     await page.waitForLoadState('networkidle')
     expect(await violations()).toEqual([])

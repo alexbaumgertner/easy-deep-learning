@@ -15,7 +15,7 @@ test('without an analytics provider, pages load no tracker and send no events', 
     .fill(`analytics-${testInfo.project.name}-${Date.now()}@example.com`)
   await page.getByRole('button', { name: 'Get the weekly digest' }).click()
   await expect(page.getByRole('main').getByRole('status')).toContainText("You're subscribed")
-  await page.goto('/changelog')
+  await page.goto('/research/demo-deep-vs-surface')
   await page.waitForLoadState('networkidle')
 
   expect(await page.evaluate(() => 'va' in window)).toBe(false)

@@ -84,7 +84,9 @@ test.describe('Landing page', () => {
   })
 })
 
-test('changelog page renders', async ({ page }) => {
-  await page.goto('/changelog')
-  await expect(page.getByRole('heading', { level: 1, name: 'Changelog' })).toBeVisible()
+test('the template changelog is gone', async ({ page }) => {
+  for (const path of ['/changelog', '/ru/changelog']) {
+    const response = await page.goto(path)
+    expect(response?.status(), path).toBe(404)
+  }
 })

@@ -70,7 +70,6 @@ export interface Config {
     users: User;
     media: Media;
     entries: Entry;
-    changelog: Changelog;
     'waitlist-signups': WaitlistSignup;
     sources: Source;
     'auth-codes': AuthCode;
@@ -84,7 +83,6 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     entries: EntriesSelect<false> | EntriesSelect<true>;
-    changelog: ChangelogSelect<false> | ChangelogSelect<true>;
     'waitlist-signups': WaitlistSignupsSelect<false> | WaitlistSignupsSelect<true>;
     sources: SourcesSelect<false> | SourcesSelect<true>;
     'auth-codes': AuthCodesSelect<false> | AuthCodesSelect<true>;
@@ -299,37 +297,6 @@ export interface Entry {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "changelog".
- */
-export interface Changelog {
-  id: number;
-  title: string;
-  tag: 'feature' | 'improvement' | 'fix';
-  summary: string;
-  body?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  /**
-   * Entries dated in the future stay hidden until then.
-   */
-  publishedAt: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "waitlist-signups".
  */
 export interface WaitlistSignup {
@@ -427,10 +394,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'entries';
         value: number | Entry;
-      } | null)
-    | ({
-        relationTo: 'changelog';
-        value: number | Changelog;
       } | null)
     | ({
         relationTo: 'waitlist-signups';
@@ -604,19 +567,6 @@ export interface EntriesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "changelog_select".
- */
-export interface ChangelogSelect<T extends boolean = true> {
-  title?: T;
-  tag?: T;
-  summary?: T;
-  body?: T;
-  publishedAt?: T;
-  updatedAt?: T;
-  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -52,22 +52,25 @@ describe('backup → restore round trip', () => {
       data: { email: `wait-${suffix}@example.com`, source: 'landing' },
     })
     const entry = await payload.create({
-      collection: 'changelog',
+      collection: 'entries',
       locale: 'en',
       context,
       data: {
         title: `Backup ${suffix}`,
-        tag: 'feature',
-        summary: 'English',
-        publishedAt: new Date().toISOString(),
+        slug: `backup-${suffix}`,
+        rubric: 'research',
+        evidenceLevel: 'B',
+        tldr: 'English',
+        sources: [{ citation: 'Backup test', url: 'https://example.org/backup', level: 'B' }],
+        _status: 'published',
       },
     })
     await payload.update({
-      collection: 'changelog',
+      collection: 'entries',
       id: entry.id,
       locale: 'ru',
       context,
-      data: { title: `Копия ${suffix}`, summary: 'Русский' },
+      data: { title: `Копия ${suffix}`, tldr: 'Русский' },
     })
 
     const client = await payload.db.pool.connect()
@@ -105,8 +108,8 @@ describe('backup → restore round trip', () => {
     await payload.db.pool.query(`DROP DATABASE IF EXISTS "${restoreName}" WITH (FORCE)`)
     rmSync(workDir, { recursive: true, force: true })
     await payload.delete({
-      collection: 'changelog',
-      where: { title: { equals: `Backup ${suffix}` } },
+      collection: 'entries',
+      where: { slug: { equals: `backup-${suffix}` } },
       context,
     })
     await payload.delete({
@@ -122,7 +125,7 @@ describe('backup → restore round trip', () => {
 
   it('leaves short-lived tables out of the copy', () => {
     const names = dump.tables.map((table) => table.name)
-    expect(names).toEqual(expect.arrayContaining(['users', 'changelog', 'changelog_locales']))
+    expect(names).toEqual(expect.arrayContaining(['users', 'entries', 'entries_locales']))
     for (const skipped of ['auth_codes', 'users_sessions', 'payload_migrations', 'payload_kv']) {
       expect(names).not.toContain(skipped)
     }
@@ -144,7 +147,7 @@ describe('backup → restore round trip', () => {
     }
 
     const { rows: translated } = await restorePool.query<{ title: string }>(
-      `SELECT title FROM changelog_locales WHERE _locale = 'ru' AND title = $1`,
+      `SELECT title FROM entries_locales WHERE _locale = 'ru' AND title = $1`,
       [`Копия ${suffix}`],
     )
     expect(translated).toHaveLength(1)

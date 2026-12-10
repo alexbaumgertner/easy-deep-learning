@@ -5,9 +5,9 @@ Production-ready starter for a solo SaaS: **Next.js 16 + Payload 3 + PostgreSQL 
 What's inside out of the box:
 
 - Landing page with a **waitlist** (Server Action + Zod + honeypot, stored in Postgres, private to admins)
-- **Changelog** managed in the Payload admin, with scheduled publishing and on-save revalidation
-- Payload admin at `/admin` (users, media, waitlist, changelog); media goes to Vercel Blob when configured
-- **English + Russian** public site via next-intl: `/` (en) and `/ru`, language switcher, `<html lang>`, hreflang, browser-language detection; changelog entries translated in the admin with English fallback
+- **Entries** (research, myths, tools, courses, news, explainers) with evidence levels A–D, drafts and on-save revalidation
+- Payload admin at `/admin` (users, media, waitlist, entries, sources); media goes to Vercel Blob when configured
+- **English + Russian** public site via next-intl: `/` (en) and `/ru`, language switcher, `<html lang>`, hreflang, browser-language detection; entries translated in the admin with English fallback
 - **Passwordless login**: email → 6-digit one-time code (hashed, 10-min TTL, attempt and rate limits, no account enumeration), sent via Resend
 - **SEO**: `robots.txt` that indexes production only, a sitemap per locale with hreflang, a generated share image per locale
 - **Operations**: `/api/health`, daily encrypted database backup by email, preview smoke (health + Lighthouse); fonts vendored, so builds need no network for them
@@ -48,7 +48,7 @@ pnpm install
 cp .env.example .env               # set PAYLOAD_SECRET: openssl rand -hex 32
 # create databases (skip if you use docker compose):
 createdb app && createdb app_test  # or: bash scripts/cloud-setup.sh on Ubuntu
-pnpm seed                          # demo changelog + user admin@example.com
+pnpm seed                          # demo entries + user admin@example.com
 pnpm dev                           # http://localhost:3000  ·  admin: /admin
 ```
 
@@ -110,7 +110,7 @@ Debugging: `pnpm test:browser:watch` opens Chromium with the component in an ifr
    included.
 10. Optional — **preview smoke**: in Vercel → Deployment Protection, create a _Protection Bypass for Automation_ and
     store it as the GitHub secret `VERCEL_AUTOMATION_BYPASS_SECRET`. Every ready Preview then gets a health check and
-    Lighthouse on `/` and `/changelog` (`.github/workflows/preview-smoke.yml`); without the secret the job skips with a notice.
+    Lighthouse on `/` and `/about` (`.github/workflows/preview-smoke.yml`); without the secret the job skips with a notice.
 11. Before launch: set the Neon history window and run the restore drill once — `docs/runbooks/backup-restore.md`.
 
 Schema workflow: local dev uses Payload push (auto-sync); before merging a collection change run `pnpm migrate:create <name>` and commit `src/migrations/*`.
@@ -120,9 +120,9 @@ Schema workflow: local dev uses Payload push (auto-sync); before merging a colle
 UI copy lives in `messages/en.json` and `messages/ru.json` (a unit test fails if their keys drift apart). English is
 the default and has no URL prefix; other locales are served under `/<locale>`. To add a language: add it to
 `src/i18n/locales.ts`, create `messages/<code>.json`, run `pnpm generate:types`, and create a migration — Payload's
-`_locales` enum changes. The admin UI stays English; changelog entries get a locale tab in the editor, and missing
+`_locales` enum changes. The admin UI stays English; entries get a locale tab in the editor, and missing
 translations fall back to English. To ship English only, set `locales = ['en']` (the switcher hides itself),
-remove `messages/ru.json` and the Russian tests, and create a migration; translated changelog rows are dropped with the `ru` enum value.
+remove `messages/ru.json` and the Russian tests, and create a migration; translated entry rows are dropped with the `ru` enum value.
 
 ## AI workflow
 

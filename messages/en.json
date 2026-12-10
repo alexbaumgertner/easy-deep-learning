@@ -44,18 +44,6 @@
       "server": "Something went wrong on our side. Please try again."
     }
   },
-  "Changelog": {
-    "title": "Changelog",
-    "description": "New features, improvements and fixes.",
-    "lead": "New features, improvements and fixes — newest first.",
-    "emptyTitle": "No releases yet",
-    "emptyBody": "Publish your first entry from the <admin>admin panel</admin> or run <code>pnpm seed</code>.",
-    "tags": {
-      "feature": "feature",
-      "improvement": "improvement",
-      "fix": "fix"
-    }
-  },
   "Status": {
     "notFoundTitle": "Page not found",
     "notFoundBody": "Looking for neural networks? Wrong deep learning — but stay, this one trains you.",
