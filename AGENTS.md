@@ -27,6 +27,7 @@ React 19 · TypeScript 6 strict · CSS Modules · Zod 4 · next-intl 4 · Vitest
 - `pnpm generate:importmap` — after adding custom admin components
 - `pnpm migrate:create <name>` — before merging schema changes (see "Database")
 - `pnpm seed` — idempotent demo data (`scripts/seed-demo.ts`, also seeded by e2e global setup) + `admin@example.com`
+- `pnpm content:import [dir]` — upsert entries from Markdown (`content/<locale>/<rubric>/<slug>.md`, `content/README.md`); drafts unless `publish: true`; local DB or Preview only
 - `pnpm sources:import [csv]` — upsert the sources registry (`data/sources-registry.csv`) by `key`; local DB or Preview only
 - `pnpm create-admin <email>` — add a user (there is no sign-up or first-user screen)
 - `pnpm backup:verify <file>` / `pnpm backup:restore <file>` — check / restore a mailed backup (human; `docs/runbooks/backup-restore.md`)
