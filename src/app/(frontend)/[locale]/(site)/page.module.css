@@ -108,3 +108,37 @@
   color: var(--color-text-muted);
   font-size: 0.9375rem;
 }
+
+.termNote {
+  max-width: 36rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  font-size: 0.95rem;
+}
+
+.sectionLead {
+  margin: -0.75rem 0 1.5rem;
+  color: var(--color-text-muted);
+}
+
+.digest {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem var(--space-page);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.digest .sectionLead {
+  margin: -0.5rem 0 0;
+}
+
+.digest .note {
+  margin-top: -0.5rem;
+}

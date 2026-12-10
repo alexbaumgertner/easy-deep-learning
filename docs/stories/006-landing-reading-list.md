@@ -1,7 +1,7 @@
 ---
 id: 006
 title: A visitor understands the site in one screen and subscribes to the digest
-status: approved
+status: done
 ---
 
 # 006 — Landing: what this is, reading list, digest signup
@@ -24,6 +24,8 @@ Depends on 004 (reading list query) and 005 (links). Replaces the template's lan
    `source: "digest"` and copy about a weekly digest ("one email a week, unsubscribe anytime").
 5. `[happy]` **Given** any public page **when** I look at the footer **then** I see the term note, the evidence scale
    A–D in one line, a link to GrowToMiddle for practice, and the language switch.
+   _Built:_ the language switch stays in the header only. A second switcher in the footer would give the page two
+   "Language" groups (ambiguous for screen readers and for the existing i18n tests).
 6. `[edge]` **Given** the template's "Ship your SaaS"/"Indie Starter" copy **when** I search the repo
    (`grep -ri "indie starter\|ship your saas"`) **then** nothing is left in `messages/`, `src/` or `README.md`.
 7. `[edge]` **Given** a 360px screen in either locale **when** the page loads **then** nothing overflows and axe passes.
@@ -35,10 +37,11 @@ Depends on 004 (reading list query) and 005 (links). Replaces the template's lan
 
 ## Verification
 
-| #   | Test (file › name)                                                                 | Layer |
-| --- | ---------------------------------------------------------------------------------- | ----- |
-| 1,5 | `tests/e2e/landing.e2e.spec.ts` › shows hero, term note and footer in both locales | e2e   |
-| 2,3 | `tests/int/entries.int.spec.ts` › reading list grouped by rubric; empty            | int   |
-| 4   | `tests/e2e/landing.e2e.spec.ts` › joins the digest list                            | e2e   |
-| 6   | `tests/unit/copy.unit.spec.ts` › no template copy left                             | unit  |
-| 7   | `tests/e2e/a11y.e2e.spec.ts`                                                       | e2e   |
+| #   | Test (file › name)                                                                                                    | Layer     |
+| --- | --------------------------------------------------------------------------------------------------------------------- | --------- |
+| 1,5 | `tests/e2e/landing.e2e.spec.ts` › explains the term, lists the reading list and the evidence scale; renders … Russian | e2e       |
+| 2   | `tests/unit/reading-list.unit.spec.ts` › groupByRubric; `tests/int/entries.int.spec.ts` › reading list in order       | unit, int |
+| 3   | `tests/int/entries.int.spec.ts` › returns an empty reading list…; the page renders the section only when non-empty    | int       |
+| 4   | `tests/e2e/landing.e2e.spec.ts` › subscribes to the digest with a valid email (checks `source=digest`)                | e2e       |
+| 6   | `tests/unit/copy.unit.spec.ts` › has no leftover template marketing copy (broken on purpose: fails, then restored)    | unit      |
+| 7   | `tests/e2e/a11y.e2e.spec.ts`, `tests/e2e/i18n.e2e.spec.ts` › fits the longer Russian header on a 320px phone          | e2e       |

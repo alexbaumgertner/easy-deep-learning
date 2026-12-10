@@ -10,10 +10,10 @@ test.describe('without SENTRY_DSN', () => {
 
     await page.goto('/')
     await page
-      .getByPlaceholder('you@company.com')
+      .getByPlaceholder('you@example.com')
       .fill(`monitoring-${testInfo.project.name}-${Date.now()}@example.com`)
-    await page.getByRole('button', { name: 'Join the waitlist' }).click()
-    await expect(page.getByRole('main').getByRole('status')).toContainText("You're on the list")
+    await page.getByRole('button', { name: 'Get the weekly digest' }).click()
+    await expect(page.getByRole('main').getByRole('status')).toContainText("You're subscribed")
     await page.goto('/changelog')
     await page.waitForLoadState('networkidle')
 

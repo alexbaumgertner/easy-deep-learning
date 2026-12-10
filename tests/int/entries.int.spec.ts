@@ -222,6 +222,11 @@ describe('entries', () => {
     expect(list[0]?.readingList?.note).toBe('Start here')
   })
 
+  it('returns an empty reading list when nothing is featured', async () => {
+    await payload.create({ collection: 'entries', context, data: complete() })
+    expect(await getReadingList('en')).toEqual([])
+  })
+
   it('falls back to English in the reading list when a Russian note is missing', async () => {
     await payload.create({
       collection: 'entries',

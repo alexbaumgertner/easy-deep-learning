@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 
-import { siteConfig } from '@/config/site'
+import { growToMiddleUrl, siteConfig } from '@/config/site'
 
 import styles from './SiteFooter.module.css'
 
@@ -10,10 +10,22 @@ export function SiteFooter() {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        <p>
-          © {new Date().getFullYear()} {siteConfig.name}
-        </p>
-        <p className={styles.muted}>{t('stack')}</p>
+        <p className={styles.term}>{t('term')}</p>
+        <p className={styles.muted}>{t('scale')}</p>
+        <div className={styles.row}>
+          <p>
+            © {new Date().getFullYear()} {siteConfig.name}
+          </p>
+          <p>
+            {t.rich('practice', {
+              link: (chunks) => (
+                <a href={growToMiddleUrl} rel="noopener">
+                  {chunks}
+                </a>
+              ),
+            })}
+          </p>
+        </div>
       </div>
     </footer>
   )
