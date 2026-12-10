@@ -44,6 +44,10 @@ const serverEnvSchema = z.object({
   // Vercel Cron sends it as `Authorization: Bearer …`. Unset: cron routes refuse every request on
   // Vercel and are open only locally. See src/lib/cron-auth.ts.
   CRON_SECRET: z.string().min(16, 'CRON_SECRET must be at least 16 characters').optional(),
+  // AI triage of polled candidates (story 012). Off unless the key is set. Model and per-run cap tunable.
+  ANTHROPIC_API_KEY: z.string().min(1).optional(),
+  TRIAGE_MODEL: z.string().min(1).default('claude-opus-5-5'),
+  TRIAGE_LIMIT: z.coerce.number().int().min(0).max(200).default(30),
   // Daily encrypted backup by email (src/lib/backup). Off unless BACKUP_EMAIL and CRON_SECRET are set.
   // BACKUP_KEY (openssl rand -base64 32) is checked when the backup runs, so a bad key produces a
   // "backup NOT made" email instead of breaking the whole app.
