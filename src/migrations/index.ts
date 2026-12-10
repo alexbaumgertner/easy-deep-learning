@@ -7,6 +7,7 @@ import * as migration_20261210_000826_add_sources from './20261210_000826_add_so
 import * as migration_20261210_191921_remove_changelog from './20261210_191921_remove_changelog';
 import * as migration_20261210_193510_add_candidates from './20261210_193510_add_candidates';
 import * as migration_20261210_194207_add_candidate_triage from './20261210_194207_add_candidate_triage';
+import * as migration_20261210_195157_add_digests from './20261210_195157_add_digests';
 
 export const migrations = [
   {
@@ -52,6 +53,11 @@ export const migrations = [
   {
     up: migration_20261210_194207_add_candidate_triage.up,
     down: migration_20261210_194207_add_candidate_triage.down,
-    name: '20261210_194207_add_candidate_triage'
+    name: '20261210_194207_add_candidate_triage',
+  },
+  {
+    up: migration_20261210_195157_add_digests.up,
+    down: migration_20261210_195157_add_digests.down,
+    name: '20261210_195157_add_digests'
   },
 ];

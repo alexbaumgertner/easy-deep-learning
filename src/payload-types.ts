@@ -73,6 +73,7 @@ export interface Config {
     'waitlist-signups': WaitlistSignup;
     sources: Source;
     candidates: Candidate;
+    digests: Digest;
     'auth-codes': AuthCode;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -87,6 +88,7 @@ export interface Config {
     'waitlist-signups': WaitlistSignupsSelect<false> | WaitlistSignupsSelect<true>;
     sources: SourcesSelect<false> | SourcesSelect<true>;
     candidates: CandidatesSelect<false> | CandidatesSelect<true>;
+    digests: DigestsSelect<false> | DigestsSelect<true>;
     'auth-codes': AuthCodesSelect<false> | AuthCodesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -308,6 +310,14 @@ export interface WaitlistSignup {
    * Where the signup came from, e.g. "landing-hero".
    */
   source?: string | null;
+  /**
+   * Site language at signup; the digest is sent in it.
+   */
+  locale?: ('en' | 'ru') | null;
+  /**
+   * Set by the unsubscribe link. Never mailed again while set.
+   */
+  unsubscribedAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -380,6 +390,23 @@ export interface Candidate {
   createdAt: string;
 }
 /**
+ * Weekly digest runs. Written by the cron, read-only in practice.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "digests".
+ */
+export interface Digest {
+  id: number;
+  week: string;
+  status: 'sending' | 'sent';
+  recipients?: number | null;
+  failed?: number | null;
+  entries?: number | null;
+  picks?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth-codes".
  */
@@ -442,6 +469,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'candidates';
         value: number | Candidate;
+      } | null)
+    | ({
+        relationTo: 'digests';
+        value: number | Digest;
       } | null)
     | ({
         relationTo: 'auth-codes';
@@ -615,6 +646,8 @@ export interface EntriesSelect<T extends boolean = true> {
 export interface WaitlistSignupsSelect<T extends boolean = true> {
   email?: T;
   source?: T;
+  locale?: T;
+  unsubscribedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -661,6 +694,20 @@ export interface CandidatesSelect<T extends boolean = true> {
   aiSummary?: T;
   triagedAt?: T;
   triageError?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "digests_select".
+ */
+export interface DigestsSelect<T extends boolean = true> {
+  week?: T;
+  status?: T;
+  recipients?: T;
+  failed?: T;
+  entries?: T;
+  picks?: T;
   updatedAt?: T;
   createdAt?: T;
 }

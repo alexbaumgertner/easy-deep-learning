@@ -21,6 +21,7 @@ async function handleJoin(_prev: WaitlistState, formData: FormData): Promise<Wai
   const parsed = waitlistSchema.safeParse({
     email: formData.get('email') ?? '',
     source: formData.get('source') ?? undefined,
+    locale: formData.get('locale') ?? undefined,
     company: formData.get('company') ?? undefined,
   })
 

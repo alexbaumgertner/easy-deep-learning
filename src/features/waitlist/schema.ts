@@ -1,8 +1,12 @@
 import { z } from 'zod'
 
+import { locales } from '@/i18n/locales'
+
 export const waitlistSchema = z.object({
   email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
   source: z.string().trim().max(64).optional(),
+  // The page's language: the digest goes out in it. Anything else falls back to English.
+  locale: z.enum(locales).catch('en').default('en'),
   // Honeypot: hidden from humans, bots tend to fill it.
   company: z.string().max(0).optional(),
 })

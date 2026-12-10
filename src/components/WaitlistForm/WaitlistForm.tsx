@@ -1,6 +1,6 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useActionState, useId } from 'react'
 
 import { joinWaitlistAction } from '@/features/waitlist/actions'
@@ -10,6 +10,7 @@ import styles from './WaitlistForm.module.css'
 
 export function WaitlistForm({ source }: { source: string }) {
   const t = useTranslations('Waitlist')
+  const locale = useLocale()
   const [state, formAction, isPending] = useActionState(joinWaitlistAction, initialWaitlistState)
   const emailId = useId()
   const errorId = useId()
@@ -27,6 +28,7 @@ export function WaitlistForm({ source }: { source: string }) {
   return (
     <form action={formAction} className={styles.form} noValidate>
       <input type="hidden" name="source" value={source} />
+      <input type="hidden" name="locale" value={locale} />
       <div className={styles.honeypot} aria-hidden="true">
         <label>
           Company

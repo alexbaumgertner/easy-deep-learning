@@ -59,7 +59,21 @@ describe('joinWaitlistAction', () => {
 
     expect(state.status).toBe('success')
     const { docs } = await payload.find({ collection: 'waitlist-signups' })
-    expect(docs[0]).toMatchObject({ email: 'new@example.com', source: 'landing-hero' })
+    expect(docs[0]).toMatchObject({
+      email: 'new@example.com',
+      source: 'landing-hero',
+      locale: 'en',
+    })
+  })
+
+  it('stores the page language for the digest, English for anything unknown', async () => {
+    await submit({ email: 'ru@example.com', locale: 'ru' })
+    await submit({ email: 'xx@example.com', locale: 'xx' })
+    const { docs } = await payload.find({ collection: 'waitlist-signups', sort: 'email' })
+    expect(docs.map((d) => [d.email, d.locale])).toEqual([
+      ['ru@example.com', 'ru'],
+      ['xx@example.com', 'en'],
+    ])
   })
 
   it('pretends success for bots that fill the honeypot, but stores nothing', async () => {

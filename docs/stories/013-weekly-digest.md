@@ -1,7 +1,7 @@
 ---
 id: 013
 title: Subscribers get one email a week with what is worth reading
-status: approved
+status: done
 ---
 
 # 013 — Weekly digest
@@ -28,3 +28,26 @@ Uses the waitlist signups (source `digest`) and the mail gate (`general` kind: n
 ## Out of scope
 
 - Double opt-in, per-topic preferences, open/click tracking.
+
+## Verification
+
+| #   | Test (file › name)                                                                                                                                    | Layer     |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| 1   | `tests/int/digest.int.spec.ts` › mails each subscriber once, in their locale… (unsubscribed filter removed on purpose: fails)                         | int       |
+| 1   | `tests/int/waitlist-action.int.spec.ts` › stores the page language for the digest; `digest.unit` › digest email                                       | int, unit |
+| 2   | `tests/int/digest.int.spec.ts` › sends nothing when there is nothing new                                                                              | int       |
+| 3   | `tests/unit/digest.unit.spec.ts` › unsubscribe token (signature check removed on purpose: fails); `digest.int` › unsubscribes with a valid token only | unit, int |
+| 3   | `tests/e2e/unsubscribe.e2e.spec.ts` › not indexed…; an invalid link changes nothing (ru); a11y + console on both states                               | e2e       |
+| 4   | `tests/int/digest.int.spec.ts` › same week again: `already_sent` (unique `digests.week`)                                                              | int       |
+| 5   | `tests/int/digest.int.spec.ts` › sends nothing and records nothing when the mail gate refuses                                                         | int       |
+| 6   | `tests/unit/digest.unit.spec.ts` › /api/cron/digest refuses calls without the cron secret                                                             | unit      |
+
+Notes:
+
+- Cron: Mondays 07:00 UTC (`vercel.json`). The digest covers the 7 days before the run.
+- Editor's picks are candidates set to `accepted` in the last 7 days; they carry no evidence level (not reviewed yet),
+  and the email says so. Entries carry their level.
+- Unsubscribe is a button on `/unsubscribe?token=…`, not a GET side effect, so mail scanners can't unsubscribe people.
+  The page is noindex and not in the sitemap; `tests/helpers/public-pages.ts` → `utilityPages` keeps it in the
+  a11y/console checks.
+- Signups made before this change have locale `en` (column default).
