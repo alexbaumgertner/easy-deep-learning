@@ -1,7 +1,10 @@
 import { NextResponse } from 'next/server'
 
 import { pollSources, politeFetch } from '@/features/polling/poll'
+import { claudeClassifier } from '@/features/triage/claude'
+import { triageCandidates, type TriageReport } from '@/features/triage/triage'
 import { cronAuthorized } from '@/lib/cron-auth'
+import { env } from '@/lib/env'
 import { getPayloadClient } from '@/lib/payload'
 
 export const dynamic = 'force-dynamic'
@@ -17,12 +20,20 @@ export async function GET(request: Request) {
   }
   const payload = await getPayloadClient()
   const reports = await pollSources(payload, { fetch: politeFetch() })
+  // Triage is optional: without ANTHROPIC_API_KEY candidates stay `new` for the editor.
+  const triage: TriageReport | 'skipped' = env.ANTHROPIC_API_KEY
+    ? await triageCandidates(payload, {
+        classify: claudeClassifier({ apiKey: env.ANTHROPIC_API_KEY, model: env.TRIAGE_MODEL }),
+        limit: env.TRIAGE_LIMIT,
+      })
+    : 'skipped'
   const count = (status: string) => reports.filter((r) => r.status === status).length
   return NextResponse.json(
     {
       ok: true,
       created: reports.reduce((sum, r) => sum + r.created, 0),
       sources: { ok: count('ok'), error: count('error'), skipped: count('skipped') },
+      triage,
       reports,
     },
     { headers: NO_STORE },

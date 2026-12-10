@@ -22,6 +22,14 @@ afterEach(() => {
 })
 
 describe('parseServerEnv', () => {
+  it('keeps AI triage off without a key and defaults its model and limit', () => {
+    const env = parseServerEnv({ ...base, ANTHROPIC_API_KEY: '' })
+    expect(env.ANTHROPIC_API_KEY).toBeUndefined()
+    expect(env.TRIAGE_MODEL).toBe('claude-opus-5-5')
+    expect(env.TRIAGE_LIMIT).toBe(30)
+    expect(() => parseServerEnv({ ...base, TRIAGE_LIMIT: '500' })).toThrow()
+  })
+
   it('treats `KEY=` from an env file as unset, so defaults and optionals apply', () => {
     const env = parseServerEnv({
       ...base,

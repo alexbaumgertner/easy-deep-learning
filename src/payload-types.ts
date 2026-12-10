@@ -367,6 +367,15 @@ export interface Candidate {
   source?: (number | null) | Source;
   publishedAt?: string | null;
   summary?: string | null;
+  /**
+   * 0–100
+   */
+  relevance?: number | null;
+  suggestedRubric?: ('research' | 'myths' | 'tools' | 'courses' | 'news' | 'explainers') | null;
+  suggestedLevel?: ('A' | 'B' | 'C' | 'D') | null;
+  aiSummary?: string | null;
+  triagedAt?: string | null;
+  triageError?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -646,6 +655,12 @@ export interface CandidatesSelect<T extends boolean = true> {
   source?: T;
   publishedAt?: T;
   summary?: T;
+  relevance?: T;
+  suggestedRubric?: T;
+  suggestedLevel?: T;
+  aiSummary?: T;
+  triagedAt?: T;
+  triageError?: T;
   updatedAt?: T;
   createdAt?: T;
 }
