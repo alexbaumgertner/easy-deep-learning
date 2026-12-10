@@ -31,7 +31,7 @@ export const Sources: CollectionConfig = {
   labels: { singular: 'Source', plural: 'Sources' },
   admin: {
     useAsTitle: 'name',
-    defaultColumns: ['name', 'section', 'method', 'status', 'active'],
+    defaultColumns: ['name', 'section', 'method', 'status', 'active', 'lastPolledAt'],
     listSearchableFields: ['name', 'key', 'url'],
     group: 'Monitoring',
   },
@@ -107,5 +107,19 @@ export const Sources: CollectionConfig = {
       ],
     },
     { name: 'notes', type: 'textarea' },
+    {
+      type: 'collapsible',
+      label: 'Last poll',
+      admin: { initCollapsed: true },
+      fields: [
+        { name: 'lastPolledAt', type: 'date', admin: { readOnly: true } },
+        {
+          name: 'lastFound',
+          type: 'number',
+          admin: { readOnly: true, description: 'New candidates' },
+        },
+        { name: 'lastError', type: 'text', admin: { readOnly: true } },
+      ],
+    },
   ],
 }
