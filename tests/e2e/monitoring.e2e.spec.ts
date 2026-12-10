@@ -14,7 +14,7 @@ test.describe('without SENTRY_DSN', () => {
       .fill(`monitoring-${testInfo.project.name}-${Date.now()}@example.com`)
     await page.getByRole('button', { name: 'Get the weekly digest' }).click()
     await expect(page.getByRole('main').getByRole('status')).toContainText("You're subscribed")
-    await page.goto('/changelog')
+    await page.goto('/research/demo-deep-vs-surface')
     await page.waitForLoadState('networkidle')
 
     expect(await page.evaluate(() => '__SENTRY__' in globalThis)).toBe(false)

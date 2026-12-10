@@ -4,6 +4,7 @@ import * as migration_20261001_144024_localize_changelog from './20261001_144024
 import * as migration_20261020_095132_media_blob_fields from './20261020_095132_media_blob_fields';
 import * as migration_20261209_234654_add_entries from './20261209_234654_add_entries';
 import * as migration_20261210_000826_add_sources from './20261210_000826_add_sources';
+import * as migration_20261210_191921_remove_changelog from './20261210_191921_remove_changelog';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261210_000826_add_sources.up,
     down: migration_20261210_000826_add_sources.down,
-    name: '20261210_000826_add_sources'
+    name: '20261210_000826_add_sources',
+  },
+  {
+    up: migration_20261210_191921_remove_changelog.up,
+    down: migration_20261210_191921_remove_changelog.down,
+    name: '20261210_191921_remove_changelog'
   },
 ];

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Score gate for Lighthouse JSON reports (workflow `Preview smoke`).
 //
-//   node scripts/lighthouse-check.mjs lighthouse/home.report.json lighthouse/changelog.report.json
+//   node scripts/lighthouse-check.mjs lighthouse/home.report.json lighthouse/about.report.json
 //
 // SEO on a Vercel preview: Vercel sends `X-Robots-Tag: noindex` on every preview deployment, so the
 // `is-crawlable` audit always fails there and drags the SEO category below any useful threshold.

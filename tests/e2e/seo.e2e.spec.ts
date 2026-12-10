@@ -43,10 +43,11 @@ test.describe('sitemap.xml', () => {
     }
   })
 
-  test('dates the changelog page from the seeded demo entries', async ({ request }) => {
+  test('dates the home page from the newest entry and lists no changelog', async ({ request }) => {
     const xml = await (await request.get('/sitemap.xml')).text()
-    const changelog = xml.split('<url>').find((entry) => entry.includes('/changelog</loc>'))
-    expect(changelog).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}T/)
+    const home = xml.split('<url>').find((entry) => /<loc>[^<]*\/<\/loc>/.test(entry))
+    expect(home).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}T/)
+    expect(xml).not.toContain('/changelog')
   })
 })
 
@@ -56,7 +57,7 @@ test.describe('share image', () => {
     request,
   }) => {
     const images: Buffer[] = []
-    for (const path of ['/', '/ru', '/changelog']) {
+    for (const path of ['/', '/ru', '/about']) {
       await page.goto(path)
       const content = await page.locator('meta[property="og:image"]').getAttribute('content')
       const url = new URL(content ?? '')

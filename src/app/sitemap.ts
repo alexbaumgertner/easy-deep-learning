@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next'
 
-import { getChangelogLastModified } from '@/features/changelog/queries'
 import { getEntryPaths } from '@/features/entries/queries'
 import { buildSitemap } from '@/lib/seo'
 import { siteUrl } from '@/lib/site-url'
@@ -9,14 +8,16 @@ import { siteUrl } from '@/lib/site-url'
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [changelogUpdated, entries] = await Promise.all([
-    getChangelogLastModified(),
-    getEntryPaths(),
-  ])
-  // Every public page (also listed in tests/helpers/public-pages.ts). Both show changelog entries.
+  const entries = await getEntryPaths()
+  // The home page lists the reading list: date it by the newest entry.
+  const newest = entries.reduce<string | null>(
+    (latest, { lastModified }) =>
+      lastModified && (!latest || lastModified > latest) ? lastModified : latest,
+    null,
+  )
+  // Every public page (also listed in tests/helpers/public-pages.ts).
   return buildSitemap(siteUrl(), [
-    { path: '/', lastModified: changelogUpdated },
-    { path: '/changelog', lastModified: changelogUpdated },
+    { path: '/', lastModified: newest },
     { path: '/about' },
     ...entries,
   ])

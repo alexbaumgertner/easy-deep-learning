@@ -64,7 +64,7 @@ jobs:
         if: steps.gate.outputs.enabled == 'true'
         run: |
           mkdir -p lighthouse
-          for page in home:/ changelog:/changelog; do
+          for page in home:/ about:/about; do
             name="${page%%:*}"
             path="${page#*:}"
             # Warm the function and its caches first: a cold first hit costs ~20 performance points.

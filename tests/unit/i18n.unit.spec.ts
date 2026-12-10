@@ -28,7 +28,17 @@ describe('message catalogs', () => {
   })
 
   it('translations keep the same rich-text tags and placeholders', () => {
-    expect(placeholders(ru.Changelog.emptyBody)).toEqual(placeholders(en.Changelog.emptyBody))
+    const at = (tree: Tree, key: string): string => {
+      const value = key.split('.').reduce<Tree | string>((node, part) => {
+        if (typeof node === 'string') return node
+        return node[part] ?? ''
+      }, tree)
+      return typeof value === 'string' ? value : ''
+    }
+    const mismatched = keys(en).filter(
+      (key) => placeholders(at(en, key)).join() !== placeholders(at(ru, key)).join(),
+    )
+    expect(mismatched).toEqual([])
   })
 })
 

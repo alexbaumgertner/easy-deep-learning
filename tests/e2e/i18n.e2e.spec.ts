@@ -1,13 +1,14 @@
 import { expect, test, type Page } from '@playwright/test'
 
-import { demoChangelog } from '../../scripts/seed-demo'
+import { demoEntries } from '../../scripts/seed-demo'
 
-const translatedEntry = demoChangelog.find((entry) => entry.ru !== undefined)
-const untranslated = demoChangelog.find((entry) => entry.ru === undefined)
-if (!translatedEntry?.ru || !untranslated) {
-  throw new Error('scripts/seed-demo.ts needs a translated and an English-only changelog entry')
+const translated = demoEntries.find((entry) => entry.status === 'published' && entry.ru)
+const untranslated = demoEntries.find((entry) => entry.status === 'published' && !entry.ru)
+if (!translated?.ru || !untranslated) {
+  throw new Error('scripts/seed-demo.ts needs a translated and an English-only published entry')
 }
-const translated = { ...translatedEntry, ru: translatedEntry.ru }
+const ruText = translated.ru
+const pathOf = (entry: { rubric: string; slug: string }) => `/${entry.rubric}/${entry.slug}`
 
 const alternates = (page: Page) =>
   page
@@ -21,21 +22,23 @@ const alternates = (page: Page) =>
 
 test.describe('English (default locale)', () => {
   test('keeps unprefixed URLs, lang="en" and hreflang alternates', async ({ page }) => {
-    await page.goto('/changelog')
+    await page.goto('/about')
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-    await expect(page.getByRole('heading', { level: 1, name: 'Changelog' })).toBeVisible()
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'About Easy Deep Learning' }),
+    ).toBeVisible()
     expect(await alternates(page)).toEqual([
-      ['en', '/changelog'],
-      ['ru', '/ru/changelog'],
-      ['x-default', '/changelog'],
+      ['en', '/about'],
+      ['ru', '/ru/about'],
+      ['x-default', '/about'],
     ])
   })
 
   test('/en redirects to the single unprefixed URL', async ({ page }) => {
-    await page.goto('/en/changelog')
-    await expect(page).toHaveURL(/\/changelog$/)
-    expect(new URL(page.url()).pathname).toBe('/changelog')
+    await page.goto('/en/about')
+    await expect(page).toHaveURL(/\/about$/)
+    expect(new URL(page.url()).pathname).toBe('/about')
   })
 })
 
@@ -99,19 +102,19 @@ test.describe('Russian', () => {
     )
   })
 
-  test('shows translated changelog content and falls back to English', async ({ page }) => {
+  test('shows translated entry content and falls back to English', async ({ page }) => {
     // Demo rows from the global setup (scripts/seed-demo.ts): one translated, one English-only.
-    await page.goto('/ru/changelog')
-    await expect(page.getByRole('heading', { level: 1, name: 'Изменения' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: translated.ru.title })).toBeVisible()
-    await expect(page.getByRole('heading', { name: untranslated.title })).toBeVisible()
-    await expect(page.getByText(untranslated.summary)).toBeVisible()
+    await page.goto(`/ru${pathOf(translated)}`)
+    await expect(page.getByRole('heading', { level: 1, name: ruText.title })).toBeVisible()
 
-    // Visiting /ru stores the locale cookie, which would redirect /changelog back to /ru.
+    await page.goto(`/ru${pathOf(untranslated)}`)
+    await expect(page.getByRole('heading', { level: 1, name: untranslated.en.title })).toBeVisible()
+
+    // Visiting /ru stores the locale cookie, which would redirect English URLs back to /ru.
     await page.context().clearCookies()
-    await page.goto('/changelog')
-    await expect(page.getByRole('heading', { name: translated.title })).toBeVisible()
-    await expect(page.getByText(translated.ru.summary)).toHaveCount(0)
+    await page.goto(pathOf(translated))
+    await expect(page.getByRole('heading', { level: 1, name: translated.en.title })).toBeVisible()
+    await expect(page.getByText(ruText.tldr)).toHaveCount(0)
   })
 
   test('renders a Russian 404 for unknown pages', async ({ page }) => {
@@ -145,7 +148,7 @@ test.describe('language switcher', () => {
   test('switches to the same page in the other language and remembers the choice', async ({
     page,
   }) => {
-    await page.goto('/changelog')
+    await page.goto('/about')
     const switcher = page.getByRole('group', { name: 'Language' })
     await expect(switcher.getByRole('link', { name: 'English' })).toHaveAttribute(
       'aria-current',
@@ -153,8 +156,10 @@ test.describe('language switcher', () => {
     )
 
     await switcher.getByRole('link', { name: 'Русский' }).click()
-    await expect(page).toHaveURL(/\/ru\/changelog$/)
-    await expect(page.getByRole('heading', { level: 1, name: 'Изменения' })).toBeVisible()
+    await expect(page).toHaveURL(/\/ru\/about$/)
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'О проекте Easy Deep Learning' }),
+    ).toBeVisible()
 
     await page.goto('/')
     await expect(page).toHaveURL(/\/ru$/)
@@ -184,7 +189,7 @@ test.describe('locale negotiation', () => {
   })
 
   test('an unknown locale prefix is a 404, not a new language', async ({ page }) => {
-    const response = await page.goto('/de/changelog')
+    const response = await page.goto('/de/about')
     expect(response?.status()).toBe(404)
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   })
@@ -193,6 +198,6 @@ test.describe('locale negotiation', () => {
 test('the Payload admin and API stay outside locale routing', async ({ page, request }) => {
   await page.goto('/admin/login')
   expect(new URL(page.url()).pathname).toBe('/admin/login')
-  expect((await request.get('/api/changelog?limit=1')).status()).toBe(200)
+  expect((await request.get('/api/entries?limit=1')).status()).toBe(200)
   expect((await request.get('/ru/admin', { maxRedirects: 0 })).status()).toBe(404)
 })

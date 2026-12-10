@@ -1,7 +1,7 @@
 ---
 id: 009
 title: The site has no leftover template changelog
-status: approved
+status: done
 ---
 
 # 009 — Remove the template changelog
@@ -24,3 +24,15 @@ Decided 2026-12-10 (open question in PR #1). Data model change (migration drops 
 ## Out of scope
 
 - A public "what's new on the site" page (entries with `publishedAt` already cover it).
+
+## Verification
+
+| #   | Test (file › name)                                                                                          | Layer    |
+| --- | ----------------------------------------------------------------------------------------------------------- | -------- |
+| 1   | `tests/e2e/landing.e2e.spec.ts` › the template changelog is gone                                            | e2e      |
+| 2   | `tests/e2e/seo.e2e.spec.ts` › dates the home page from the newest entry and lists no changelog              | e2e      |
+| 3   | `tests/e2e/admin.e2e.spec.ts` › has no changelog collection…; CI `migrations` job; `migrations.unit`        | e2e, CI  |
+| 4   | i18n/security/monitoring/analytics/backup specs moved to `/about`, entry pages and `entries` (none skipped) | e2e, int |
+
+The generated migration dropped the tables before the `payload_locked_documents_rels` constraint that
+`DROP TABLE … CASCADE` had already removed; the statements are reordered by hand (with `IF EXISTS`).

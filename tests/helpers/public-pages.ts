@@ -5,7 +5,6 @@
  */
 export const publicPages = [
   '/',
-  '/changelog',
   '/about',
   '/research/demo-deep-vs-surface',
   '/myths/demo-learning-styles',
