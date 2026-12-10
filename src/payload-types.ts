@@ -72,6 +72,7 @@ export interface Config {
     entries: Entry;
     changelog: Changelog;
     'waitlist-signups': WaitlistSignup;
+    sources: Source;
     'auth-codes': AuthCode;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -85,6 +86,7 @@ export interface Config {
     entries: EntriesSelect<false> | EntriesSelect<true>;
     changelog: ChangelogSelect<false> | ChangelogSelect<true>;
     'waitlist-signups': WaitlistSignupsSelect<false> | WaitlistSignupsSelect<true>;
+    sources: SourcesSelect<false> | SourcesSelect<true>;
     'auth-codes': AuthCodesSelect<false> | AuthCodesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -342,6 +344,40 @@ export interface WaitlistSignup {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sources".
+ */
+export interface Source {
+  id: number;
+  /**
+   * The `id` column of the registry CSV; the import matches on it.
+   */
+  key: string;
+  name: string;
+  /**
+   * Polled when on. Not in the CSV, so a re-import keeps it.
+   */
+  active?: boolean | null;
+  section: 'universities' | 'platforms' | 'sciences';
+  subsection?:
+    | ('school_of_education' | 'cognitive' | 'economics' | 'policy_sociology' | 'research_index' | 'industry_watch')
+    | null;
+  lang: 'en' | 'ru';
+  method: 'rss' | 'atom' | 'api' | 'scrape' | 'manual';
+  status: 'ok' | 'partial' | 'stale' | 'no_feed' | 'listed' | 'unverified';
+  needsTopicFilter: 'yes' | 'partial' | 'no';
+  url: string;
+  fallbackUrl?: string | null;
+  /**
+   * QS 2027 rank (universities).
+   */
+  rankQs?: number | null;
+  newestItemSeen?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth-codes".
  */
 export interface AuthCode {
@@ -399,6 +435,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'waitlist-signups';
         value: number | WaitlistSignup;
+      } | null)
+    | ({
+        relationTo: 'sources';
+        value: number | Source;
       } | null)
     | ({
         relationTo: 'auth-codes';
@@ -585,6 +625,28 @@ export interface ChangelogSelect<T extends boolean = true> {
 export interface WaitlistSignupsSelect<T extends boolean = true> {
   email?: T;
   source?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sources_select".
+ */
+export interface SourcesSelect<T extends boolean = true> {
+  key?: T;
+  name?: T;
+  active?: T;
+  section?: T;
+  subsection?: T;
+  lang?: T;
+  method?: T;
+  status?: T;
+  needsTopicFilter?: T;
+  url?: T;
+  fallbackUrl?: T;
+  rankQs?: T;
+  newestItemSeen?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

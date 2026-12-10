@@ -1,0 +1,53 @@
+id,section,subsection,name,rank_qs2027,lang,method,url,status,newest_item_seen,needs_topic_filter,fallback,notes
+mit,universities,,MIT News,1,en,rss,https://news.mit.edu/rss/feed,ok,2026-12-06,yes,,Main feed; filter by education/learning keywords
+imperial,universities,,Imperial College London News,2,en,scrape,https://www.imperial.ac.uk/news/,no_feed,,yes,,Internal tag "Learning and teaching" exists but no public feed URL found
+stanford,universities,,Stanford Report,2,en,scrape,https://news.stanford.edu/,no_feed,,yes,https://phys.org/rss-feed/partners/stanford-university/,phys.org partner feed responds but last item seen Apr 2026
+stanford-gse,universities,school_of_education,Stanford Graduate School of Education,2,en,scrape,https://ed.stanford.edu/news-media/school,no_feed,,no,,Education-specific; higher value than main feed
+oxford,universities,,University of Oxford News,4,en,scrape,https://www.ox.ac.uk/news-listing,no_feed,,yes,,
+oxford-edu,universities,school_of_education,Oxford Department of Education,4,en,rss,https://www.education.ox.ac.uk/feed/,partial,,no,https://www.education.ox.ac.uk/news/,WordPress feed responds but has 0 items (news likely a custom post type); scrape news page
+harvard,universities,,Harvard Gazette,5,en,rss,https://news.harvard.edu/gazette/feed/,ok,2026-12-04,yes,,
+cambridge,universities,,University of Cambridge News,6,en,rss,https://www.cam.ac.uk/news/feed,ok,2026-12-04,yes,,Items not sorted by date; sort on our side
+caltech,universities,,Caltech News,7,en,atom,https://www.caltech.edu/about/news/rss,ok,2026-12-06,yes,,Tag feeds exist e.g. ?tag=social%20science and ?tag=neuroscience%20and%20behavioral%20science
+eth,universities,,ETH News,8,en,atom,https://www.ethz.ch/en/news-und-veranstaltungen/eth-news/news/_jcr_content.feed.html,ok,2026-12-03,yes,,Titles contain double-escaped entities (&amp;#39;) - decode twice
+ucl,universities,,UCL News,8,en,scrape,https://www.ucl.ac.uk/news/,no_feed,,yes,,
+ucl-ioe,universities,school_of_education,UCL Institute of Education Blog,8,en,rss,https://blogs.ucl.ac.uk/ioe/feed/,ok,2026-12-03,no,,World #1 education faculty; core source
+nus,universities,,NUS Newsroom (tag: education),10,en,rss,https://news.nus.edu.sg/tagfeed/en-sg/tags/education,ok,2026-12-04,partial,,Tag feeds: /tagfeed/en-sg/tags/<tag>
+hku,universities,,HKU Press Releases,11,en,rss,https://hku.hk/press/rss.xml,stale,2026-04-21,yes,,Responds; only a cached copy was readable - recheck freshness from server
+ntu,universities,,NTU Singapore News,12,en,scrape,https://www.ntu.edu.sg/news,no_feed,,yes,,
+pku,universities,,Peking University News (EN),13,en,scrape,https://newsen.pku.edu.cn/news/focus/,no_feed,,yes,,
+tsinghua,universities,,Tsinghua University News (EN),14,en,scrape,https://www.tsinghua.edu.cn/en/News.htm,no_feed,,yes,,Listing URL not checked
+penn,universities,,Penn Today,15,en,scrape,https://penntoday.upenn.edu/news/archives,no_feed,,yes,,
+cornell,universities,,Cornell Chronicle (News & Events),16,en,rss,https://news.cornell.edu/taxonomy/term/81/feed,listed,,yes,,From official RSS page; JSON variant: replace /feed with /json; not fetched directly
+yale,universities,,YaleNews,16,en,rss,https://news.yale.edu/news-rss,ok,2026-12-07,yes,,Channel dates use 2-digit year; parse item dates
+cuhk,universities,,CUHK Press Releases,18,en,rss,https://www.cpr.cuhk.edu.hk/feed/press_cu_rss3,ok,2026-12-08,yes,,Non-standard pubDate tz format
+unsw,universities,,UNSW Newsroom,19,en,scrape,https://www.unsw.edu.au/newsroom/news,no_feed,,yes,https://phys.org/rss-feed/partners/university-of-new-south-wales/,phys.org partner feed last item seen Apr 2026
+jhu,universities,,Johns Hopkins Hub,20,en,scrape,https://hub.jhu.edu/,no_feed,,yes,,No public feed found
+berkeley,universities,,Berkeley News,20,en,rss,https://news.berkeley.edu/feed/,ok,2026-12-07,yes,,
+coursera,platforms,,Coursera Blog,,en,rss,https://blog.coursera.org/feed/,ok,2026-11-24,no,,
+udemy,platforms,,Udemy News,,en,scrape,https://about.udemy.com/news/,no_feed,,no,https://investors.udemy.com/news-events/news-releases,IR page has no feed link
+edx,platforms,,edX Newsroom,,en,rss,https://press.edx.org/rss.xml,ok,2026-10-08,no,,Low frequency (HubSpot blog)
+khan,platforms,,Khan Academy Blog,,en,rss,https://blog.khanacademy.org/feed/,ok,2026-12-03,no,,
+duolingo,platforms,,Duolingo Blog,,en,rss,https://blog.duolingo.com/rss/,ok,2026-12-03,no,,
+futurelearn,platforms,,FutureLearn Blog,,en,rss,https://www.futurelearn.com/info/feed,ok,2026-12-01,no,,
+codecademy,platforms,,Codecademy Blog,,en,rss,https://www.codecademy.com/resources/blog/feed/,ok,2026-10-13,partial,,Mostly SEO tutorials; keep only company news
+udacity,platforms,,Udacity Blog,,en,rss,https://www.udacity.com/blog/feed,ok,2026-11-12,partial,,
+linkedin-learning,platforms,,LinkedIn Learning Blog,,en,scrape,https://learning.linkedin.com/blog,no_feed,,no,,
+classcentral,platforms,industry_watch,Class Central Report,,en,scrape,https://www.classcentral.com/report/,no_feed,,no,,Independent coverage of all MOOC platforms; /report/feed/ refused
+learningscientists,sciences,cognitive,The Learning Scientists Blog,,en,rss,https://www.learningscientists.org/blog?format=rss,ok,2026-11-26,no,,
+aps,sciences,cognitive,Association for Psychological Science,,en,rss,https://www.psychologicalscience.org/feed,ok,2026-12-02,yes,,
+npj-scilearn,sciences,cognitive,npj Science of Learning (Nature),,en,rss,https://www.nature.com/npjscilearn.rss,stale,2026-09-30,no,,Only a cached copy was readable; recheck
+sciencedaily-edu,sciences,cognitive,ScienceDaily: Education & Learning,,en,rss,https://www.sciencedaily.com/rss/mind_brain/education_learning.xml,unverified,,no,,Refused our fetcher; try from server
+eric,sciences,research_index,ERIC API (IES),,en,api,https://api.ies.ed.gov/eric/?search=<query>&format=json,ok,,no,,Returns JSON (numFound ok)
+openalex,sciences,research_index,OpenAlex works API,,en,api,https://api.openalex.org/works?filter=primary_topic.field.id:33,ok,,no,,Responds but returns spam without source filter; filter by journal source IDs and to_publication_date<=today
+crossref-issn,sciences,research_index,Crossref by journal ISSN,,en,api,https://api.crossref.org/works?filter=issn:<ISSN>&sort=published&order=desc,unverified,,no,,Fetch limit hit today. ISSNs: Learning and Instruction 0959-4752; Educational Psychology Review 1040-726X; Teaching and Teacher Education 0742-051X; AERJ 0002-8312; Sociology of Education 0038-0407; Economics of Education Review 0272-7757 (double-check)
+oecd-edu,sciences,policy_sociology,OECD Education and Skills Today,,en,rss,https://oecdedutoday.com/feed/,ok,2026-10-30,no,,
+hechinger,sciences,policy_sociology,The Hechinger Report,,en,rss,https://hechingerreport.org/feed/,ok,2026-12-07,no,,Journalism on education research; evidence level C-D
+chalkbeat,sciences,policy_sociology,Chalkbeat,,en,atom,https://www.chalkbeat.org/arc/outboundfeeds/rss/,ok,2026-12-04,partial,,US K-12 local news; heavy filter
+edsurge,sciences,policy_sociology,EdSurge,,en,rss,https://www.edsurge.com/articles_rss,ok,2026-12-07,partial,,Contains sponsored content; filter
+insidehighered,sciences,policy_sociology,Inside Higher Ed,,en,rss,https://www.insidehighered.com/rss.xml,ok,2026-12-07,partial,,XML not well-formed (&nbsp;) - use lenient parser
+brookings-edu,sciences,policy_sociology,Brookings: Education,,en,scrape,https://www.brookings.edu/topic/education/,no_feed,,no,,
+conversation-edu,sciences,policy_sociology,The Conversation: Education,,en,atom,https://theconversation.com/global/topics/education-49/articles.atom,unverified,,no,,Blocked our fetcher by robots; try from server
+educationnext,sciences,economics,Education Next,,en,rss,https://www.educationnext.org/feed/,ok,2026-12-07,no,,
+nber,sciences,economics,NBER New Working Papers,,en,rss,https://back.nber.org/rss/new.xml,partial,,yes,,No dates and no program codes in items; filter by keywords or fetch paper page for Economics of Education program
+nep-edu,sciences,economics,RePEc NEP-EDU (Economics of Education),,en,scrape,https://ideas.repec.org/n/nep-edu/,unverified,,no,,Weekly digest of new econ-of-education papers
+hse-ioe,sciences,policy_sociology,HSE Institute of Education,,ru,scrape,https://ioe.hse.ru/news/,unverified,,no,,RU; /news/rss.xml refused

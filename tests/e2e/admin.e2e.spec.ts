@@ -23,6 +23,13 @@ test.describe('Admin panel', () => {
     await expect(page.locator('h1', { hasText: 'Waitlist' }).first()).toBeVisible()
   })
 
+  test('lists sources with an active toggle in the editor', async () => {
+    await page.goto('/admin/collections/sources')
+    await expect(page.locator('h1', { hasText: 'Sources' }).first()).toBeVisible()
+    await page.goto('/admin/collections/sources/create')
+    await expect(page.locator('input[name="active"]')).toBeVisible()
+  })
+
   test('opens the changelog editor', async () => {
     await page.goto('/admin/collections/changelog/create')
     await expect(page.locator('input[name="title"]')).toBeVisible()

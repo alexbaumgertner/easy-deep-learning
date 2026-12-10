@@ -1,7 +1,7 @@
 ---
 id: 008
 title: The editor keeps the list of monitored sources in the admin
-status: approved
+status: done
 ---
 
 # 008 — Sources registry
@@ -19,7 +19,7 @@ Data model change (migration). Sequential after 004. No polling yet — that is 
    `pnpm sources:import` locally or on a Preview **then** each row becomes a `sources` record keyed by `id`.
 2. `[edge]` **Given** the import ran before **when** I run it again **then** records are updated, not duplicated,
    and fields I changed in the admin that the CSV does not have (`active`) are kept.
-3. `[edge]` **Given** a row with an unknown `method` (`rss | api | scrape | manual`) or an invalid URL **when** the
+3. `[edge]` **Given** a row with an unknown `method` (`rss | atom | api | scrape | manual`; the registry uses `atom` for a few feeds) or an invalid URL **when** the
    import runs **then** that row is reported and skipped; the rest import.
 4. `[edge]` **Given** an anonymous client **when** it reads or writes `sources` **then** it is refused (admin only).
 5. `[happy]` **Given** the admin list **when** I open Sources **then** I can filter by section, method and status
@@ -32,9 +32,10 @@ Data model change (migration). Sequential after 004. No polling yet — that is 
 
 ## Verification
 
-| #   | Test (file › name)                                                           | Layer   |
-| --- | ---------------------------------------------------------------------------- | ------- |
-| 1,2 | `tests/int/sources-import.int.spec.ts` › imports and re-imports idempotently | int     |
-| 3   | `tests/unit/sources-csv.unit.spec.ts` › rejects bad method and URL           | unit    |
-| 4   | `tests/int/sources-import.int.spec.ts` › anonymous refused                   | int     |
-| 5   | manual: admin list filters                                                   | browser |
+| #   | Test (file › name)                                                                                                    | Layer |
+| --- | --------------------------------------------------------------------------------------------------------------------- | ----- |
+| 1,2 | `tests/int/sources-import.int.spec.ts` › imports and re-imports idempotently, keeping admin-only fields               | int   |
+| 1   | `tests/unit/sources-csv.unit.spec.ts` › accepts every row of the committed registry (52)                              | unit  |
+| 3   | `tests/unit/sources-csv.unit.spec.ts` › reports and skips rows with an unknown method or an invalid URL               | unit  |
+| 4   | `tests/int/sources-import.int.spec.ts` › refuses anonymous reads and writes (broken on purpose: fails, then restored) | int   |
+| 5   | `tests/e2e/admin.e2e.spec.ts` › lists sources with an active toggle; filters are Payload's built-in list filters      | e2e   |
