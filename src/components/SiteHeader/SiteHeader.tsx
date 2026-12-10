@@ -19,11 +19,6 @@ export function SiteHeader() {
         <nav aria-label={t('nav')} className={styles.navArea}>
           <ul className={styles.nav}>
             <li>
-              <Link href="/#features" className={styles.link}>
-                {t('features')}
-              </Link>
-            </li>
-            <li>
               <Link href="/about" className={styles.link}>
                 {t('about')}
               </Link>
