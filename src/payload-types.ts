@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    entries: Entry;
     changelog: Changelog;
     'waitlist-signups': WaitlistSignup;
     'auth-codes': AuthCode;
@@ -81,6 +82,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    entries: EntriesSelect<false> | EntriesSelect<true>;
     changelog: ChangelogSelect<false> | ChangelogSelect<true>;
     'waitlist-signups': WaitlistSignupsSelect<false> | WaitlistSignupsSelect<true>;
     'auth-codes': AuthCodesSelect<false> | AuthCodesSelect<true>;
@@ -169,6 +171,129 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "entries".
+ */
+export interface Entry {
+  id: number;
+  title: string;
+  /**
+   * Lowercase, digits, dashes. Same in every language.
+   */
+  slug: string;
+  rubric: 'research' | 'myths' | 'tools' | 'courses' | 'news' | 'explainers';
+  /**
+   * Overall level. The editor sets it.
+   */
+  evidenceLevel: 'A' | 'B' | 'C' | 'D';
+  /**
+   * Transfer flag: who was studied.
+   */
+  populations?:
+    | (
+        | 'university_students'
+        | 'school_students'
+        | 'adults'
+        | 'adult_self_learners'
+        | 'weird_samples'
+        | 'non_weird_samples'
+      )[]
+    | null;
+  publishedAt?: string | null;
+  reviewedAt?: string | null;
+  readingList?: {
+    featured?: boolean | null;
+    order?: number | null;
+    note?: string | null;
+  };
+  /**
+   * 1–2 sentences.
+   */
+  tldr: string;
+  forBeginners?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  research?: {
+    design?:
+      | (
+          | 'meta_analysis'
+          | 'systematic_review'
+          | 'rct'
+          | 'quasi_experiment'
+          | 'correlational'
+          | 'cross_sectional'
+          | 'qualitative'
+          | 'lab_experiment'
+          | 'theory'
+        )
+      | null;
+    /**
+     * N, age, country
+     */
+    sample?: string | null;
+    /**
+     * e.g. g = 0.45, r = .14
+     */
+    effectSize?: string | null;
+    limitations?: string | null;
+    notProven?: string | null;
+  };
+  myth?: {
+    statement?: string | null;
+    verdict?: ('myth' | 'partly' | 'supported') | null;
+    origin?: string | null;
+  };
+  tool?: {
+    mechanism?: string | null;
+    independentEvidence?: string | null;
+    price?: string | null;
+    platforms?: string[] | null;
+  };
+  course?: {
+    audience?: string | null;
+    designChecklist?:
+      ('retrieval' | 'spacing' | 'worked_examples' | 'feedback' | 'cognitive_load' | 'assessment_alignment')[] | null;
+    price?: string | null;
+    language?: string | null;
+  };
+  news?: {
+    eventType?: ('publication' | 'report' | 'policy' | 'platform' | 'university') | null;
+    whyItMatters?: string | null;
+  };
+  /**
+   * Every claim has a source and a level.
+   */
+  sources: {
+    citation: string;
+    url: string;
+    /**
+     * Meta-analysis, RCT, review…
+     */
+    type?: string | null;
+    sample?: string | null;
+    level: 'A' | 'B' | 'C' | 'D';
+    id?: string | null;
+  }[];
+  tags?: string[] | null;
+  practiceUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -262,6 +387,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'entries';
+        value: number | Entry;
       } | null)
     | ({
         relationTo: 'changelog';
@@ -359,6 +488,82 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "entries_select".
+ */
+export interface EntriesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  rubric?: T;
+  evidenceLevel?: T;
+  populations?: T;
+  publishedAt?: T;
+  reviewedAt?: T;
+  readingList?:
+    | T
+    | {
+        featured?: T;
+        order?: T;
+        note?: T;
+      };
+  tldr?: T;
+  forBeginners?: T;
+  body?: T;
+  research?:
+    | T
+    | {
+        design?: T;
+        sample?: T;
+        effectSize?: T;
+        limitations?: T;
+        notProven?: T;
+      };
+  myth?:
+    | T
+    | {
+        statement?: T;
+        verdict?: T;
+        origin?: T;
+      };
+  tool?:
+    | T
+    | {
+        mechanism?: T;
+        independentEvidence?: T;
+        price?: T;
+        platforms?: T;
+      };
+  course?:
+    | T
+    | {
+        audience?: T;
+        designChecklist?: T;
+        price?: T;
+        language?: T;
+      };
+  news?:
+    | T
+    | {
+        eventType?: T;
+        whyItMatters?: T;
+      };
+  sources?:
+    | T
+    | {
+        citation?: T;
+        url?: T;
+        type?: T;
+        sample?: T;
+        level?: T;
+        id?: T;
+      };
+  tags?: T;
+  practiceUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
