@@ -1,6 +1,8 @@
 # AGENTS.md
 
-Indie SaaS starter: landing page + waitlist + changelog, with Payload CMS admin at `/admin`.
+Easy Deep Learning: an open review platform on how people learn (deep vs surface learning — the pedagogical term,
+never ML). Reviews of research, myths, tools, courses and news, every claim with a source and an evidence level A–D;
+Payload CMS admin at `/admin`, digest signup via the waitlist. Product and content rules: `docs/product.md`.
 Solo-founder project — optimize for shipping small, correct, reversible changes.
 
 Folder-specific rules live in nested `AGENTS.md` files — read the one for the area you touch:
