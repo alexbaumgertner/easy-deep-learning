@@ -45,7 +45,10 @@ describe('source polling', () => {
     payload = await getPayload({ config })
   })
   beforeEach(clear)
-  afterAll(clear)
+  afterAll(async () => {
+    await clear()
+    await payload.destroy()
+  })
 
   it('stores new items as candidates and records the poll on the source', async () => {
     const source = await addSource('mit')

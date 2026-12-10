@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { parseFeed } from '@/features/polling/adapters/feed'
 import {
@@ -168,18 +168,17 @@ describe('adapter registry', () => {
 
 describe('/api/cron/poll', () => {
   it('fails closed on Vercel without the secret', async () => {
-    const env = { ...process.env }
-    process.env.VERCEL_ENV = 'production'
-    delete process.env.CRON_SECRET
+    vi.stubEnv('VERCEL_ENV', 'production')
+    vi.stubEnv('CRON_SECRET', undefined)
     // src/lib/env.ts parses at import time; the route must answer before touching the database.
-    process.env.DATABASE_URL ??= 'postgresql://unused@127.0.0.1:5432/unused'
-    process.env.PAYLOAD_SECRET ??= 'unit-test-secret-unit-test-secret'
+    vi.stubEnv('DATABASE_URL', 'postgresql://unused@127.0.0.1:5432/unused')
+    vi.stubEnv('PAYLOAD_SECRET', 'unit-test-secret-unit-test-secret')
     try {
       const { GET } = await import('@/app/api/cron/poll/route')
       const response = await GET(new Request('http://localhost/api/cron/poll'))
       expect(response.status).toBe(401)
     } finally {
-      process.env = env
+      vi.unstubAllEnvs()
     }
   })
 })
