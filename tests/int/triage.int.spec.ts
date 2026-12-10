@@ -32,7 +32,10 @@ describe('AI triage', () => {
     payload = await getPayload({ config })
   })
   beforeEach(clear)
-  afterAll(clear)
+  afterAll(async () => {
+    await clear()
+    await payload.destroy()
+  })
 
   it('stores the suggestion and marks the candidate triaged', async () => {
     const candidate = await addCandidate('Spacing')
