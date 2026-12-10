@@ -47,9 +47,9 @@ test.describe('Russian', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'Запустите SaaS на этих выходных, а не в следующем квартале.',
     )
-    await expect(page.getByRole('link', { name: 'Изменения' }).first()).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'О проекте' }).first()).toHaveAttribute(
       'href',
-      '/ru/changelog',
+      '/ru/about',
     )
     expect(await alternates(page)).toEqual([
       ['en', '/'],

@@ -24,11 +24,6 @@ export function SiteHeader() {
               </Link>
             </li>
             <li>
-              <Link href="/changelog" className={styles.link}>
-                {t('changelog')}
-              </Link>
-            </li>
-            <li>
               {/* The admin is not localized: a plain link keeps it out of locale routing. */}
               <a href="/admin" className={styles.link}>
                 {t('admin')}
